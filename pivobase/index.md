@@ -53,6 +53,8 @@ backend a few minutes later.
 - The REST API and the database, from `supabase-js` or from plain HTTP.
 - A daily backup of every backend, kept for 7 days, that you can download from
   the backend page: [Backups: what is kept and how to restore](/pivobase/backups).
+- A console for each backend, to see and change your tables, run SQL, write policies
+  and manage users: [How do I see and change my Pivobase data in the console](/pivobase/console).
 
 ### What does not work yet
 
