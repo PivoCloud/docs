@@ -1,7 +1,7 @@
 ---
 title: How do I put my own domain on my app?
 description: "Add your own domain to a PivoCloud app: the order that works, the CNAME case for a subdomain, the A record (and, for some apps, TXT record) case for the root of your domain, what each status means, and what to do when the check says your DNS is not pointing here yet."
-last_verified: 2026-11-21
+last_verified: 2026-11-30
 ---
 
 ## Your own domain on an app
@@ -143,9 +143,13 @@ by browsers with no step on your side.
 There is also a `Verify now` control if you would rather not wait, and it
 behaves differently from the automatic re-check in one way worth knowing.
 Pressing `Verify now` before your record has spread parks the domain in the
-error state with the reason shown. A domain left alone is simply checked again
-on the next cycle until it passes. Neither one damages anything, but the manual
-one is why a domain sometimes shows an error a minute after you added it.
+error state with the reason shown. That does not stop the automatic check. A
+domain in Error is also re-checked by itself every 45 seconds, and it turns
+`Verifying…` on its own once the record is right.
+A domain in Error is re-checked by itself for 7 days after the last failed Verify now.
+After those 7 days, press `Verify now` again, which starts a new 7 days. Neither one damages
+anything, but the manual one is why a domain sometimes shows an error a minute
+after you added it.
 
 From the moment a check passes, the domain answers over HTTPS in roughly seven
 to ten seconds. That is a range because it is what we measured over several
@@ -172,7 +176,9 @@ things to look at, in this order:
   the TTL your provider sets on the record, which is often several minutes and
   is sometimes an hour or more.
 
-If all three are right, leave it alone. The automatic re-check keeps running.
+If all three are right, leave it alone. The automatic re-check keeps running for
+7 days after the last time `Verify now` failed. After that, one press of
+`Verify now` starts it again.
 
 A root domain can show a more specific reason under the domain. Each one names
 the record to set, and none of them names a server:
