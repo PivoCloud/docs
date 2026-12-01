@@ -34,7 +34,7 @@
       },
       {
         "group": "Pivobase",
-        "pages": ["pivobase/index", "pivobase/connect", "pivobase/keys", "pivobase/sleep-and-wake", "pivobase/backups", "pivobase/console"]
+        "pages": ["pivobase/index", "pivobase/connect", "pivobase/keys", "pivobase/sleep-and-wake", "pivobase/pricing-and-limits", "pivobase/backups", "pivobase/console"]
       },
       {
         "group": "Billing",

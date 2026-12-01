@@ -1,7 +1,7 @@
 ---
 title: What does it cost, and when am I charged?
 description: "How PivoCloud credit works in Algerian dinars: adding credit and who approves it, a starting credit claim that is waiting for review, where to find the price of every app plan and database tier, when a charge happens and how long a paid period runs, what the 31 December 2026 promise covers, and what happens if your balance runs out."
-last_verified: 2026-11-18
+last_verified: 2026-11-30
 ---
 
 ## Credit and charges
@@ -12,7 +12,7 @@ thing costs, when the money actually leaves, and what happens if it runs out.
 
 ### Your credit, and what it is
 
-One account, one balance. Apps and databases are both paid from it, so there is
+One account, one balance. Apps, databases and Pivobase backends are all paid from it, so there is
 nothing else to set up and no card kept on file anywhere.
 
 `Wallet` in the sidebar is where that balance lives. The page header reads
@@ -144,6 +144,13 @@ your balance. Your billing history shows an `App refund` row for it.
 for a database, so the tier's monthly price leaves your balance at the moment
 the database is created.
 
+**A Pivobase backend is charged when you create it**, like a database. The
+backend's monthly price leaves your balance at that moment and again every 30
+days. If the backend cannot be created, the charge is refunded to where it came
+from. What a backend includes, and what happens when its awake hours run out or
+a renewal fails, is on
+[what does a backend cost and what happens at its limits](/pivobase/pricing-and-limits).
+
 There is no setup fee and no bandwidth charge.
 
 A paid period is 30 days long in both cases. When it renews, the next period
@@ -174,6 +181,25 @@ the same database charge as one you create yourself, and it appears in your
 billing history the same way. An agent never pays and cannot approve. A declined
 or expired order charges nothing. See
 [How does my AI agent order a database?](/agents/orders).
+
+### Pivobase credit
+
+Pivobase credit is a balance that PivoCloud gives you for Pivobase backends, for
+example one month of use at no charge while Pivobase is in beta. It is separate from your
+wallet:
+
+- **It pays backend charges first.** When a backend is charged, the credit is
+  used before any wallet money. The part the credit does not cover comes from the
+  wallet.
+- **It can only pay for backends.** It cannot pay for an app or a database, and
+  it cannot be withdrawn or moved to your wallet.
+- **It ends on its expiry date.** Credit that is not used by then is gone. The
+  billing page shows how much you have left and when it ends.
+
+A charge that was paid with credit shows `Paid by credit` in your billing history,
+and the row says that no wallet money moved. The balance at the top of the page
+is your wallet only: Pivobase credit is shown in its own card, between the balance
+and the history.
 
 ### Your billing history
 

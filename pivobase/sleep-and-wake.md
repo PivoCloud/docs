@@ -1,14 +1,15 @@
 ---
 title: Why my backend sleeps and how it wakes
 description: "A Pivobase backend sleeps after 15 minutes with no request and wakes by itself on the next one. This page says what keeps a backend awake, what does not run while it sleeps, what Active and Sleeping mean on the backend page, and what to do when you get a 503 with Retry-After."
-last_verified: 2026-11-26
+last_verified: 2026-11-30
 ---
 
 ## What sleeping is
 
 After 15 minutes with no request, your backend sleeps. Its database, its sign-up
 and login service and its REST API stop, so a backend that nobody uses takes no
-memory and costs nothing to keep.
+memory and uses none of your awake hours. The monthly price still applies;
+see [what a backend costs](/pivobase/pricing-and-limits).
 
 Your data stays where it is. Nothing is deleted when a backend sleeps, and your
 URL and your keys do not change.
@@ -102,3 +103,13 @@ request again. Nothing was done by the first attempt, so retrying is safe.
 `supabase-js` does not retry by itself. In your own server code and in scheduled
 tasks, retry on `503` with the wait the header gives, a few times at most. In a
 browser app a single retry after the header's wait is enough for the rare case.
+
+## Sleeping because the awake hours ran out
+
+Each 30 day period includes 400 awake hours. When they are used up, your backend
+sleeps until the renewal of the next period runs (later on the date the backend page shows, or the next morning), and a request no longer wakes it: your app gets a
+`402` answer with the code `out_of_hours`. This is different from the sleep above,
+which ends on the next request. You can wait for the next period or start it now
+from the backend page. The backend page shows `Sleeping (out of hours)`. What
+counts as awake time, and how to start the next period, are on
+[what does a backend cost and what happens at its limits](/pivobase/pricing-and-limits#when-hours-run-out).
