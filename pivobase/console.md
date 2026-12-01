@@ -13,11 +13,11 @@ backend. It opens in a new tab and talks to your backend only.
 If your app was built in Lovable, or you work with the Supabase CLI, you can paste
 your migrations here and look at the tables they create.
 
-### By invitation
+### Beta
 
-Pivobase is by invitation until the beta. If your account has not been invited,
-the console of a backend is not shown to you. The page on what a Pivobase backend
-is says how invitations work.
+Pivobase is in beta. When Pivobase is open to your account, the console shows
+`Backends` in the `Resources` group, and the console of a backend is available
+from its page. What the beta means is on one page: [What the Pivobase beta means](/pivobase/beta).
 
 ## Open the console
 

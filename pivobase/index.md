@@ -1,6 +1,6 @@
 ---
 title: What is a Pivobase backend
-description: "A Pivobase backend gives your supabase-js or Lovable app a database, sign-up and login, and an API. It is available by invitation today. This page says what works now, what does not work yet, and what to expect from sign-ups and logins."
+description: "A Pivobase backend gives your supabase-js or Lovable app a database, sign-up and login, and an API. It is in beta. This page says what works now, what does not work yet, and what to expect from sign-ups and logins."
 last_verified: 2026-11-26
 ---
 
@@ -21,12 +21,13 @@ It works with `supabase-js`, and with apps built in Lovable, which use
 `supabase-js` underneath. The page on connecting an app has the exact values for
 both.
 
-### By invitation
+### Beta
 
-Pivobase is by invitation today. If your account has been invited, the console
-shows a `Backends` item in the `Resources` group. If it does not, Pivobase is not
-open to your account yet and there is nothing to enable. We open it to more
-accounts step by step, and we say so on the What's new page when that changes.
+Pivobase is in beta. When Pivobase is open to your account, the console shows a
+`Backends` item in the `Resources` group. If it does not, Pivobase is not open to
+your account yet and there is nothing to enable. If you already have a backend, you keep
+seeing `Backends` even when we close the beta to new backends. The beta has no uptime promise,
+and its limits are on one page: [What the Pivobase beta means](/pivobase/beta).
 
 ### Create a backend
 
