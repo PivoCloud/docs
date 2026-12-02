@@ -1,7 +1,7 @@
 ---
 title: What do my plan's limits mean?
 description: "What the memory, processor and included storage of an app plan or database tier mean, what happens when your app or database goes past them, how to move to a bigger plan or tier, and how a change to our plans reaches existing apps and databases."
-last_verified: 2026-11-18
+last_verified: 2026-12-01
 ---
 
 Every app plan and database tier comes with a set of resources. The current
@@ -53,6 +53,26 @@ charged anything extra without talking to us first.
 
 **How to move up.** Write to us and we move the database to a higher tier. See
 [Moving up](#moving-up).
+
+## Files in a bucket
+
+File storage is beta, by invitation. An app whose account has been invited can have a
+private bucket for its files. The amount of storage and the number of files depend on the
+app's plan:
+
+| Plan | Storage | Files |
+|------|---------|-------|
+| Lite | 1 GB | 40,000 |
+| Starter | 5 GB | 200,000 |
+| Dev | 20 GB | 800,000 |
+| Studio | 50 GB | 2,000,000 |
+
+**When you reach it.** New uploads are refused, and your files stay. Reading and deleting
+keep working. The limit on the number of files is enforced as uploads arrive, and a burst
+of uploads at the same moment can go slightly past it.
+
+**How to move up.** Change the app to a plan with more storage. See [Moving up](#moving-up).
+How to store files is on [how do I store my app's files in a private bucket](/storage/index).
 
 ## When your app or database stays near a limit {#near-limit-hint}
 

@@ -33,6 +33,10 @@
         "pages": ["databases/connect", "databases/recovery", "databases/usage"]
       },
       {
+        "group": "Storage",
+        "pages": ["storage/index", "storage/laravel", "storage/browse-your-files"]
+      },
+      {
         "group": "Pivobase",
         "pages": ["pivobase/index", "pivobase/beta", "pivobase/connect", "pivobase/keys", "pivobase/sleep-and-wake", "pivobase/webhooks", "pivobase/pricing-and-limits", "pivobase/backups", "pivobase/console"]
       },

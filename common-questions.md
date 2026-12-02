@@ -1,7 +1,7 @@
 ---
 title: Common questions before you start
 description: "Straight answers to what people ask before they move an app or a database to PivoCloud, with a link to the one page that holds each fact."
-last_verified: 2026-11-09
+last_verified: 2026-12-01
 ---
 
 These are the questions people ask most before they move an app or a database to PivoCloud. Each answer links to the page that holds the details.
@@ -32,7 +32,7 @@ See the [data residency page](https://pivocloud.com/data-residency-algeria), [wh
 
 ## What we do not offer today {#not-offered}
 
-PostgreSQL is the only database we run today. There is no object storage and no persistent disk for apps today. Anything your app writes to its own disk is gone when it is deployed again, so keep files in your database or in a storage service you choose. Today there is no view of what your app or your database consumes.
+PostgreSQL is the only database we run today. There is no persistent disk for apps today. Anything your app writes to its own disk is gone when it is deployed again, so keep files in a bucket (beta, by invitation, see [how do I store my app's files in a private bucket](/storage/index)), in your database, or in a storage service you choose. Today there is no view of what your app or your database consumes.
 
 Read [the deployment contract](/apps/deployment-contract).
 

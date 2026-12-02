@@ -1,7 +1,7 @@
 ---
 title: What your repository needs
 description: "The six rules a repository must meet for PivoCloud to build and run it with a Dockerfile: a Dockerfile, the EXPOSE port contract, binding 0.0.0.0, one HTTP port per app, explicit migrations, and an ephemeral filesystem."
-last_verified: 2026-11-08
+last_verified: 2026-12-01
 ---
 
 ## The deployment contract
@@ -150,8 +150,9 @@ ship this pattern in their entrypoint.
 Containers are replaced on every deploy, and on an environment-variable change.
 Anything written to local disk is gone. There is no persistent disk product.
 
-Uploads belong in object storage (Cloudinary, S3-compatible, anything with an
-API). Sessions and caches belong in your database or a managed store, not on
+Uploads belong in your app's own bucket (beta, by invitation, see
+[how do I store my app's files in a private bucket](/storage/index)) or in another
+storage service (Cloudinary, S3-compatible, anything with an API). Sessions and caches belong in your database or a managed store, not on
 disk.
 
 ## Working examples

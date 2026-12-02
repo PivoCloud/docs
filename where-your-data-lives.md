@@ -1,7 +1,7 @@
 ---
 title: Where your data lives
 description: "What PivoCloud holds in Algeria, which services are outside Algeria or run by a company outside it, what each receives, and where to read the official text of Law 18-07."
-last_verified: 2026-11-09
+last_verified: 2026-12-01
 ---
 
 ## Where your data lives
@@ -15,6 +15,7 @@ This applies to every account.
 - **Your databases**: Each database and its contents are hosted in one of our two datacenters in Algeria.
 - **Your apps**: We build and run them in Algeria: the built image, the running app, its settings, its environment variables and its logs.
 - **Database backups**: They are kept in our two datacenters in Algeria.
+- **Your app's files, in a bucket**: File storage is beta, by invitation. The files are kept in Algeria, as one copy during the beta, so keep your own copy of anything you cannot lose. A copy in a second place comes later. The stored files are encrypted in a way that protects against the disposal and reuse of the disk. It does not protect against the company that hosts the disk. See [how do I store my app's files in a private bucket](/storage/index).
 
 An app's runtime logs are kept for about 7 days on the server that runs the app (older lines are erased within a few hours after day 7), and erased when the app is deleted. See [how long are my app's logs kept](/apps/logs).
 

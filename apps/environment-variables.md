@@ -1,7 +1,7 @@
 ---
 title: How do I set environment variables for my app?
 description: "Paste a .env file into the PivoCloud console, see which five key names are refused and why, what the console keeps from your file and what it drops, what saving actually changes, how to see who changed a variable and undo a change, and how your running app reads the values."
-last_verified: 2026-11-25
+last_verified: 2026-12-01
 ---
 
 ## Environment variables
@@ -118,6 +118,16 @@ name stays reserved so that saving a variable can never move the port a running
 app is reached on. That contract, and the one-line pattern that keeps the same
 image portable to other hosts, is on
 [what your repository needs](/apps/deployment-contract).
+
+### Variables a bucket adds
+
+File storage is beta, by invitation. When your app has a bucket, the platform adds seven
+variables to it: `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_REGION`,
+`AWS_DEFAULT_REGION`, `AWS_ENDPOINT_URL_S3`, `AWS_ENDPOINT` and `AWS_BUCKET`. They are
+not on the reserved list above. A value you set yourself under one of these names always
+wins: the platform leaves it alone, and the `Files` tab tells you which names keep your
+own value. The `Files` tab also shows the values themselves.
+[How to store files in a bucket](/storage/index)
 
 ### A key can appear only once
 
