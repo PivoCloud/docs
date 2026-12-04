@@ -54,17 +54,15 @@ backend a few minutes later.
 - The REST API and the database, from `supabase-js` or from plain HTTP.
 - A daily backup of every backend, kept for 7 days, that you can download from
   the backend page: [Backups: what is kept and how to restore](/pivobase/backups).
+- Emails to your users: sign-up confirmation, password reset and the other four,
+  through the built-in sender or your own Brevo or Resend key. See
+  [How your backend sends emails to your users](/pivobase/auth-emails) and
+  [Sign-up and URL settings](/pivobase/auth-settings).
 - A console for each backend, to see and change your tables, run SQL, write policies
   and manage users: [How do I see and change my Pivobase data in the console](/pivobase/console).
 
 ### What does not work yet
 
-- **Sign-ups are confirmed automatically.** Nobody receives a confirmation
-  email. A person who signs up can log in at once, with any email address, so
-  your app should not treat the address as proven.
-- **Email does not work yet.** A backend sends no email at all. Password reset
-  by email does not work, so a user who forgets a password cannot recover the
-  account yet. Plan for that in your app.
 - **Deleting a backend is not in the console yet.** Contact support if you need
   one removed.
 
