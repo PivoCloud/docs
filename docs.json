@@ -38,7 +38,7 @@
       },
       {
         "group": "Pivobase",
-        "pages": ["pivobase/index", "pivobase/beta", "pivobase/connect", "pivobase/keys", "pivobase/auth-emails", "pivobase/auth-settings", "pivobase/sleep-and-wake", "pivobase/webhooks", "pivobase/pricing-and-limits", "pivobase/backups", "pivobase/console"]
+        "pages": ["pivobase/index", "pivobase/beta", "pivobase/connect", "pivobase/keys", "pivobase/auth-emails", "pivobase/auth-settings", "pivobase/sleep-and-wake", "pivobase/webhooks", "pivobase/pricing-and-limits", "pivobase/backups", "pivobase/console", "pivobase/ai-tools"]
       },
       {
         "group": "Billing",
