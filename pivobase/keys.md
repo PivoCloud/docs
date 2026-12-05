@@ -1,6 +1,6 @@
 ---
 title: When should I regenerate my Pivobase keys
-description: "What the anon key and the service key of a Pivobase backend are for, when to regenerate them, and exactly what changes and what breaks when you do. Includes the warning about the service key."
+description: "What the anon key and the service key of a Pivobase backend are for, when to regenerate them, and exactly what changes and what breaks when you do. Includes the warning about the service key, and how new tables get row security on by default and how to turn that off."
 last_verified: 2026-11-22
 ---
 
@@ -66,3 +66,25 @@ too. Reveal it from the console after the update finishes.
 If the page tells you it could not finish regenerating the keys, your old keys
 are still the ones in force, and you can try again. If it keeps failing, contact
 support.
+
+## Row security on new tables
+
+A backend created after this default existed turns row security on for every new
+table you create in the `public` schema. It is the same default as the
+`Enable RLS on new tables automatically` option on supabase.com.
+
+- **A new table answers nothing through the anon key until you add a policy.**
+  Your AI tool or the console's Policies screen can write one.
+- **Tables in other schemas are not changed.**
+- **Tables that existed before are not changed.** A backend
+  created before this default existed keeps its behaviour, and a restore keeps it too.
+- **To turn the default off,** run this in the console's SQL editor:
+
+  ```
+  drop event trigger ensure_rls;
+  ```
+
+  New tables then come out with row security off, and you turn it on yourself,
+  table by table. Supabase's guide on event triggers shows how to turn the
+  default back on:
+  [Event triggers](https://supabase.com/docs/guides/database/postgres/event-triggers).

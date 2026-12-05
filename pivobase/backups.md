@@ -105,6 +105,8 @@ the `psql` command and the connection string of an empty database.
 `--single-transaction` undoes everything if it does, so a failed restore leaves
 your database as it was. Fix the error, then run the step again.
 
+If you restore the download into a backend that has the default on for new tables, the tables come back with row security on, so turn the default off first when your tables relied on it being off. That is the same as on supabase.com. Restores we run for you keep each table as it was.
+
 ## Ask us to restore
 
 If you would rather not do it yourself, email contact@pivocloud.com with the name

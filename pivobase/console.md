@@ -46,7 +46,7 @@ backend and press `Open console` again.
 | Table Editor | See, add, edit and delete rows. Create and change tables and columns. | Yes |
 | SQL Editor | Run SQL as the `postgres` role, including a migration pasted from Lovable or produced by the Supabase CLI. Queries you save are kept. | Yes |
 | Authentication, Users | See your app's users, add a user, change or delete one. | Yes |
-| Authentication, Policies | Turn row security on and write policies for your tables. | Yes |
+| Authentication, Policies | Turn row security on and write policies for your tables. New tables get row security on by default, see [row security on new tables](/pivobase/keys#row-security-on-new-tables). | Yes |
 | Database, Functions | Create and change database functions. | Yes |
 | Database, Triggers | Create and change triggers. | Yes |
 | Database, Extensions | Turn the supported extensions on and off. | Yes |
