@@ -328,6 +328,13 @@ Nothing is taken away without warning. Four steps, in this order.
 4. **Permanent deletion, 30 days after suspension.** After that the data is gone
    and cannot be brought back.
 
+An app's file bucket follows the app through these steps. It is disabled when the app is
+suspended, with every file kept, and it comes back when a top-up brings the app back. The
+notice 7 days before deletion names the bucket and the same date, and the bucket is deleted
+with the app on that day. This is the only way a bucket is deleted without you asking: a
+bucket whose app you deleted yourself stays until you delete it. See
+[how do I store my app's files in a private bucket](/storage).
+
 Three things worth knowing about that ladder.
 
 **The low-balance warning is one email per account, and it lists everything due

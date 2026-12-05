@@ -1,7 +1,7 @@
 ---
 title: How do I store my app's files in a private bucket
-description: "A private bucket for your app's files, stored in Algeria, that any S3 client can use. It is beta, by invitation. This page gives the endpoint, region and variables your app receives, the limits, what happens when the bucket is full, and snippets for Node and Django."
-last_verified: 2026-12-01
+description: "A private bucket for your app's files, stored in Algeria, that any S3 client can use. It is beta, by invitation. This page gives the endpoint and variables, the limits, how to read usage, get a new key and delete a bucket, and what happens when the app is deleted."
+last_verified: 2026-12-04
 ---
 
 ## What a bucket is
@@ -102,6 +102,86 @@ burst of uploads at the same moment can go slightly past it before the refusals 
 If you move the app to a smaller plan and the bucket holds more than the new plan allows,
 every file is kept. New uploads are refused until you move the app to a bigger plan or
 delete files, and the tab says `Over this plan's allowance`.
+
+## How much your bucket holds
+
+The `Files` tab has a `Usage` section with two meters: `Space used`, as a figure against
+your plan's allowance (for example `312 MB of 5 GB`), and `Files`, the number of files
+against the plan's limit. Under them the tab says how much is in unfinished uploads. Those
+are uploads your app started and did not finish or cancel. They take space until your app
+finishes or cancels them, and they are cleaned up after 1 day.
+
+The figures are read once each time you open the tab, and the tab says when it read them.
+Press `Refresh usage` to read them again. If the figures cannot be read, the tab says
+`Usage figures are unavailable right now` and shows no number, so a missing figure never
+means an empty bucket. Press `Refresh usage` to try again.
+
+## Get a new key
+
+Open `Bucket actions` on the `Files` tab and choose `Regenerate key`. The bucket gets a new
+access key ID and secret access key. You choose what happens to the old key:
+
+- **Keep the old key for one hour.** This is the default and the one we recommend. Uploads
+  keep working while your app is redeployed with the new key, and the old key stops working
+  one hour after you confirm. The tab shows the time, under the access key ID, for as long
+  as the old key still works.
+- **Stop the old key now.** Use this when the key leaked. The old key stops working at
+  once, so your app's uploads and downloads fail until the redeploy has finished.
+
+If your app is running, it is redeployed with the new key. If it is stopped, it gets the new
+key the next time you start it or deploy it. Any other program that uses the old key needs
+the new one: copy it from the `Files` tab after you confirm.
+
+If the redeploy fails, the old key's end does not move. Your app keeps running with the old
+key, and a line on every tab of the app says when that key stops and offers `Redeploy now`.
+Redeploy before that time. If the old key has already stopped, the line says so, because
+your app's uploads and downloads fail until a redeploy succeeds.
+
+After you choose to stop the old key now, the page may say that
+the old key has not stopped yet. The new key already works. We keep trying to stop the
+old one, and you have nothing to do.
+
+You cannot get a new key while the bucket is being set up, while it is disabled, while its
+app is suspended or while it is being deleted. The `Bucket actions` menu says which of these
+applies.
+
+## Delete a bucket
+
+Open `Bucket actions` on the `Files` tab and choose `Delete bucket`. The window lists what
+is deleted and asks you to type the bucket's name to confirm.
+
+- Every file in the bucket is deleted and cannot be brought back.
+- Its access key stops working at once.
+- Its settings in the app's environment variables are removed at the app's next deploy,
+  restart or settings change.
+- Its address stops answering.
+
+The name is never given to another bucket. The tab shows `Deleting` while the files are
+removed, which can take a while for a large bucket. It updates by itself, and we send you an
+email when the deletion is done. If the tab still says `Deleting` after a long wait, reload
+the page to check again. If a bucket says `Could not be deleted`, write to
+contact@pivocloud.com and we finish it.
+
+## A bucket whose app was deleted
+
+Deleting an app, or stopping it, never deletes its bucket. The bucket is kept with every
+file in it, and the dialogs for stopping and deleting the app tell you so. A bucket whose
+app was deleted takes no new uploads and is free during the beta. It stays until you delete
+it. We never delete it for you.
+
+Find it on the `Storage` page in the side menu, which lists every bucket of your account,
+with or without an app. Choose a bucket to open its page. There you see its usage, its
+access key (press `Reveal` to show the secret), `Regenerate key` and `Delete bucket`. The
+bucket's files stay readable and downloadable with its key. The page works like the `Files`
+tab, except that no app is redeployed, because no app uses the bucket.
+
+If you do not pay, a bucket follows its app. When an app is suspended because a charge
+failed, its bucket stops serving and keeps every file, and it comes back when you top up
+and the app resumes. The notice sent 7 days before the app is deleted names the bucket and
+the same date, and the bucket is deleted with the app on that day. If you delete an app that
+is suspended for an unpaid charge, the suspension ends and its bucket becomes a bucket whose
+app was deleted, as described above. [What happens when your credit runs out](/billing/credit-and-charges#if-your-credit-runs-out)
+has the full steps.
 
 ## Where the files are kept
 

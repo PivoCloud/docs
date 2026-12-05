@@ -69,6 +69,10 @@ Your app goes offline. Its address stops answering, its container is stopped,
 and nothing about your repository, your settings or your environment variables
 changes. It is a pause, not a deletion.
 
+If your app has a bucket for its files, the bucket is kept with every file in it. You
+manage it from the `Files` tab of the app, and the confirmation names it before you press
+`Stop app`.
+
 **What it does to your bill:** stopping stops the charge. A stopped app leaves
 the billing run entirely, so nothing at all accrues while it is stopped. The
 confirmation says the same thing before you press it, and it is right.
@@ -134,6 +138,12 @@ immediately, and the paid remainder of the current period is **not** refunded.
 Both halves are true at once. You stop being charged from the moment you
 delete, and the days you have already paid for are not credited back to your
 wallet.
+
+**If your app has a bucket for its files, deleting the app does not delete the bucket.**
+The bucket is kept with every file in it, takes no new uploads and is free during the
+beta, and the confirmation says so before you press delete. It moves to the `Storage` page
+in the side menu, where you can read its usage, get a new key or delete it yourself. See
+[how do I store my app's files in a private bucket](/storage#a-bucket-whose-app-was-deleted).
 
 A new app starts with no paid period of its own. So if you delete an app and
 create a new one afterwards, even with the same name and the same repository,
