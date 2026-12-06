@@ -1,7 +1,7 @@
 ---
 title: What do my plan's limits mean?
 description: "What the memory, processor and included storage of an app plan or database tier mean, what happens when your app or database goes past them, how to move to a bigger plan or tier, and how a change to our plans reaches existing apps and databases."
-last_verified: 2026-12-01
+last_verified: 2026-12-06
 ---
 
 Every app plan and database tier comes with a set of resources. The current

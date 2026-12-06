@@ -1,7 +1,7 @@
 ---
 title: How do I store my app's files in a private bucket
 description: "A private bucket for your app's files, stored in Algeria, that any S3 client can use. It is beta, by invitation. This page gives the endpoint and variables, the limits, how to read usage, get a new key and delete a bucket, and what happens when the app is deleted."
-last_verified: 2026-12-04
+last_verified: 2026-12-06
 ---
 
 ## What a bucket is
@@ -13,7 +13,7 @@ without changes to how you call them.
 File storage is beta, by invitation. If your account has been invited, an app has a
 `Files` tab. If it does not, storage is not open to your account yet and there is nothing
 to enable. To ask for it, write to contact@pivocloud.com. To report abuse of a bucket,
-write to the same address.
+write to abuse@pivocloud.com.
 
 An app has one bucket. Its name is chosen for you and cannot be changed. Files are private:
 nobody can read one without the bucket's key or a link you made.
@@ -145,6 +145,10 @@ You cannot get a new key while the bucket is being set up, while it is disabled,
 app is suspended or while it is being deleted. The `Bucket actions` menu says which of these
 applies.
 
+We can also take a bucket down ourselves, for example after a report of abuse. A bucket we
+took down shows as disabled, and you cannot delete it. To know why, write to
+contact@pivocloud.com.
+
 ## Delete a bucket
 
 Open `Bucket actions` on the `Files` tab and choose `Delete bucket`. The window lists what
@@ -185,8 +189,16 @@ has the full steps.
 
 ## Where the files are kept
 
-Your files are kept in Algeria, as one copy during the beta. Keep your own copy of
-anything you cannot lose. A second copy comes later.
+Your files are kept in Algeria, on one storage machine. During the beta there is one copy
+of your files. A copy in a second datacenter is not active yet. Keep your own copy of
+anything you cannot lose.
+
+## What can be lost
+
+Today your files have one copy. If the storage machine that holds your bucket is lost, you
+can lose your files. A file you delete or overwrite is gone, and we cannot give it back.
+
+Keep your own copy of anything you cannot lose.
 
 ## No request limit per key during the beta
 
