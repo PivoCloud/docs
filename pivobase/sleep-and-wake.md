@@ -32,6 +32,11 @@ seconds for a backend that was fully asleep. The request is held and then
 answered normally, so your app sees a slow first call and not an error. Every
 call after that runs at normal speed.
 
+The links that finish a sign-in wait for a shorter time than a call with a key. If
+the wake takes longer than that, the person sees a short page with
+`backend_waking` instead of your app. Pressing Sign in again a few seconds later
+works.
+
 ## What keeps it awake
 
 The 15 minutes count from the last activity, so a backend stays awake while

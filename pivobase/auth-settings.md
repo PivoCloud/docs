@@ -1,14 +1,16 @@
 ---
 title: "Sign-up and URL settings"
 description: "How to turn sign-up on or off, how Confirm email works and what it needs, how the site URL and the redirect URLs are used and which rules they follow, and which changes apply at once and which apply when a sleeping backend wakes."
-last_verified: 2026-12-03
+last_verified: 2026-12-06
 ---
 
 ## Where the settings are
 
-Open your backend and press `Open authentication settings`. The page has four tabs:
-`Sign-up`, `URL configuration`, `Email sender` and `Email templates`. This page covers the first two.
-The other two are in [How your backend sends emails to your users](/pivobase/auth-emails).
+Open your backend and press `Open authentication settings`. The page has five tabs:
+`Sign-up`, `Sign In / Providers`, `URL configuration`, `Email sender` and `Email templates`. This
+page covers `Sign-up` and `URL configuration`. `Sign In / Providers` is where you turn on Google
+login: see [How to let your users log in with Google](/pivobase/google-login). The last two tabs are
+in [How your backend sends emails to your users](/pivobase/auth-emails).
 
 ## Sign-up
 
@@ -55,6 +57,7 @@ The rules:
 | Email sender, API key, From address, sender name | At once |
 | Email templates | At once, for the next email sent |
 | Sign-up on or off, Confirm email, site URL, redirect URLs | After a restart of sign-up and login, a few seconds |
+| Login providers: Google on or off, its client IDs, client secret or Skip nonce checks | After a restart of sign-up and login, a few seconds, while Google is on or being turned on; saved while Google stays off, nothing restarts |
 
 Saving the second group restarts sign-up and login for a few seconds, and the page shows
 a line while it applies. When your backend is asleep, nothing restarts: the new settings
