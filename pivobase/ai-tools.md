@@ -8,7 +8,8 @@ description: "How to connect Lovable, Replit Agent, Claude Code, Cursor or Antig
 
 An AI coding tool connected to your backend can create and change tables, run SQL, list your tables and
 migrations, generate the types for your app, read the Supabase documentation and add a sign-in address for a
-preview of your app. It works on one backend only, the one you approve.
+preview of your app. It runs the SQL and the schema changes itself through the connection, so you do not paste SQL
+into a console. It works on one backend only, the one you approve.
 
 The tool talks to your backend through an MCP address. MCP is the open standard these tools use to call
 outside services.
@@ -31,11 +32,30 @@ read-only address, the choice is fixed to Read only.
 
 If the page says `This backend is no longer available`, the backend was deleted or could not be created, and nothing was connected. Copy the `MCP URL` of another backend from that backend's page. If it says `This backend is not in your account`, you are signed in with a PivoCloud account that does not own the backend. Sign out, then sign in with the account that owns it.
 
+## Project instructions
+
+The connection gives your tool direct access to your backend, so your tool runs the SQL itself and should never ask
+you to paste SQL into a console. Some tools still do, especially when they were not told which backend a project
+uses. To stop that, copy the `Project instructions` block from the `Connect your AI tool` card and paste it into
+AGENTS.md or CLAUDE.md at the root of your repository, or into your Lovable project's Instructions. The card
+fills in the name and the address of your backend. The address is the same one as `VITE_SUPABASE_URL`.
+
+```text
+# Database
+
+This project uses the Pivobase backend named my-backend, at https://my-backend.pivobase.example. It is the address in VITE_SUPABASE_URL.
+
+- Use the Pivobase connector for this backend for every database change: tables, columns, policies, functions and data.
+- Run SQL yourself through the connector. Never ask me to paste SQL into a console or a SQL editor.
+```
+
 ## Lovable
 
 1. In Lovable, open the settings for connectors and add a custom MCP server.
 2. Paste the `MCP URL` of your backend.
 3. Sign in with PivoCloud when Lovable asks, and approve the backend.
+4. Paste the project instructions from the card into your Lovable project's Instructions. A Lovable connector is
+   shared by all your Lovable projects, so the instructions are what tell each project which backend it uses.
 
 ## Replit
 
