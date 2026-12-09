@@ -98,8 +98,8 @@ Cursor then shows a sign-in button for the server. Sign in with PivoCloud and ap
 ## Read-only
 
 Use the `Read-only MCP URL` when you want your tool to look but not touch. A read-only connection can list
-tables, extensions and migrations, run queries, generate types, read advisors, read the project URL and the
-publishable keys, and search the documentation. The
+tables, extensions and migrations, run queries, generate types, read advisors and project issues, read the project
+URL and the publishable keys, and search the documentation. The
 database itself refuses any write from it, so a tool that tries to change something gets an error and nothing
 changes. Tools that change the schema, and the tool that adds sign-in addresses, answer that the connection is
 read-only.
