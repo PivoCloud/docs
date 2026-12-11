@@ -1,6 +1,6 @@
 ---
 title: How do I put my own domain on my app?
-description: "Add your own domain to a PivoCloud app: the order that works, the CNAME case for a subdomain, the A record (and, for some apps, TXT record) case for the root of your domain, what each status means, and what to do when the check says your DNS is not pointing here yet."
+description: "Add your own domain to a PivoCloud app: the order that works, the CNAME case for a subdomain, the ALIAS or A record (and, for some apps, TXT record) case for the root of your domain, what each status means, and what to do when the check says your DNS is not pointing here yet."
 last_verified: 2026-12-11
 ---
 
@@ -12,8 +12,8 @@ own. Both addresses keep working; the custom one is added, not swapped in.
 
 There are two cases and they need two different DNS records. A subdomain such
 as `shop.example.com` uses a `CNAME` record. The root of your domain, such as
-`example.com`, cannot carry a `CNAME` at most DNS providers, so it uses an `A`
-record instead. Each case is written out below.
+`example.com`, cannot carry a `CNAME` at most DNS providers, so it uses `ALIAS` where your DNS
+provider offers it, or an `A` record. Each case is written out below.
 
 ### Before you start
 
@@ -84,22 +84,32 @@ if it leads to that app's own address, directly or through other `CNAME` records
 of yours. A record that points anywhere else, including straight at a PivoCloud
 address that is not your app's, is not accepted for that app.
 
-### Case two: the root of your domain, using an A record
+### Case two: the root of your domain, using ALIAS or an A record
 
 This is the case where a name such as `example.com` cannot carry a `CNAME`,
 because most DNS providers do not allow one at the root of a domain. For a root
-domain the `Domains` tab leads with the A record, not with a `CNAME`, and adds a
-line saying that this is a root domain.
+domain the `Domains` tab does not lead with a `CNAME`, and adds a line saying
+that this is a root domain.
 
-The record type is `A`. The value to copy is the one the `Domains` tab shows
-next to `A record` for that domain, again with a copy control beside it.
+If your DNS provider offers `ALIAS`, `ANAME` or a `CNAME` at the root (Cloudflare,
+Hostinger, Namecheap and others; Cloudflare calls it a `CNAME` at the
+root, or `@`), create it at `@` with your app's address as the value. Copy the
+value from the `ALIAS at the root` row of the `Domains` tab. It follows your app's
+address, so the root needs no edit when the address behind it changes.
+
+A provider without `ALIAS` takes the `A` record instead. The value to copy is the
+one the `Domains` tab shows next to `A record` for that domain, again with a copy
+control beside it. Set a TTL of 300 seconds on it, so a later change reaches
+visitors in minutes.
 
 For an app with an address under `pivocloud.app`, the root case needs a second
 record, and only appears when it is available for your app. The tab then shows
-an `A` record and a `TXT` record. The `TXT` record has the name
+an `ALIAS at the root` row, the `A` record and a `TXT` record. The `TXT` record has the name
 `_pivocloud.<your domain>` and, as its value, your app's own address. It is how
 the check knows the domain belongs to your app and not to someone else who points
-at the same address. Create both records. A `TXT` record you just added can take
+at the same address. The `TXT` record is needed with `ALIAS` and with the `A` record,
+because a root on `ALIAS` answers with the same server address as an `A` record.
+Create the `ALIAS` or the `A` record, and the `TXT` record. A `TXT` record you just added can take
 up to an hour to be seen.
 
 If the tab shows no `A` record for a root domain, the root case is not
@@ -107,10 +117,14 @@ available for your app. The tab then shows the `CNAME` row and a line suggesting
 a subdomain such as `www.example.com`. Use a subdomain and, if you want the root
 to reach it too, use whatever redirect your DNS provider offers at the root.
 
+An app with an address under `apps.pivocloud.com` uses the `A` record, not
+`ALIAS`, because that address is being replaced (see
+[your new addresses](/new-addresses)).
+
 A root domain points at the server your app runs on. A subdomain with a `CNAME`
 record only needs changing once, when we give your app a new address (see
-[your new addresses](/new-addresses)), so `CNAME` is the record we recommend
-whenever you have the choice. If you use an `A` record, the value the `Domains` tab shows is
+[your new addresses](/new-addresses)), so `CNAME` on a subdomain, or `ALIAS` at the
+root, is what we recommend whenever you have the choice. If you use an `A` record, the value the `Domains` tab shows is
 the current one, so copy it from there again rather than trusting a value you
 saved earlier.
 
@@ -218,6 +232,9 @@ the record to set, and none of them names a server:
   The A record is right. Add the TXT record <name> with the value <value> so we know this domain belongs to this app, then try again.
   ```
 
+  On `ALIAS` the message still says "The A record is right", because that is how
+  your root answers.
+
   Add that `TXT` record exactly as written. The name and the value are the ones
   shown in the `TXT record` row on the `Domains` tab. It can take up to an hour
   to be seen, so give it time before you change anything else.
@@ -269,10 +286,12 @@ own domain.
   changes for you. The domain keeps the same certificate and the same
   address, and you do nothing. A visitor may notice a brief interruption while the
   move switches over, which we measure, but we do not promise there will be none.
-- **A root domain on an `A` record to an address we gave you has to change first.**
+- **A root domain has to change first, whether it uses an `A` record or `ALIAS`.**
   An `A` record points at one fixed address, and the move changes where the app
-  runs. Until the record points through your app's platform name, we cannot move
-  the app. Point `www` at your app's address by `CNAME` and set a redirect from the
+  runs. From outside, an `ALIAS` root answers with the address of the server your
+  app runs on, exactly like an `A` record, so we cannot yet tell that it would
+  follow the app. Until the root points through your app's platform name, we cannot
+  move the app. Point `www` at your app's address by `CNAME` and set a redirect from the
   root to `www` at your registrar, as written in
   [the root case](#if-your-root-domain-already-points-at-our-address) above. We
   tell you before we need it.
