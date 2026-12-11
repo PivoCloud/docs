@@ -1,7 +1,7 @@
 ---
 title: How do I put my own domain on my app?
 description: "Add your own domain to a PivoCloud app: the order that works, the CNAME case for a subdomain, the A record (and, for some apps, TXT record) case for the root of your domain, what each status means, and what to do when the check says your DNS is not pointing here yet."
-last_verified: 2026-11-30
+last_verified: 2026-12-11
 ---
 
 ## Your own domain on an app
@@ -133,7 +133,10 @@ states. The tab shows the current one as a badge:
   passed yet. This is where every domain starts.
 - `Verifying…` means the check passed and the route is being put in place.
 - `Active` means the domain is live and serving your app over HTTPS.
-- `Error` means a check failed. The reason is shown under the domain.
+- `Error` means a check failed. The reason is shown under the domain, and it ends
+  with a sentence saying we keep checking. When your records are already set,
+  `Error` usually only means we cannot see them yet, and the domain moves on by
+  itself once we can.
 
 You do not have to do anything to move it along. A waiting domain is re-checked
 by itself every 45 seconds, and once a check passes the route is picked up
@@ -143,7 +146,14 @@ by browsers with no step on your side.
 There is also a `Verify now` control if you would rather not wait, and it
 behaves differently from the automatic re-check in one way worth knowing.
 Pressing `Verify now` before your record has spread parks the domain in the
-error state with the reason shown. That does not stop the automatic check. A
+error state with the reason shown. The reason always ends with this sentence,
+exactly as the platform writes it:
+
+```text
+If you have already set these records, we may not see them yet. We check again every 45 seconds for 7 days, and this domain is verified automatically as soon as we do.
+```
+
+The error state does not stop the automatic check. A
 domain in Error is also re-checked by itself every 45 seconds, and it turns
 `Verifying…` on its own once the record is right.
 A domain in Error is re-checked by itself for 7 days after the last failed Verify now.
@@ -175,6 +185,8 @@ things to look at, in this order:
 - Enough time has passed. A DNS change is not instant: it can take as long as
   the TTL your provider sets on the record, which is often several minutes and
   is sometimes an hour or more.
+  We read your records from public DNS, so what we see is what the rest of the
+  internet sees, and a record can still take as long as its TTL to change there.
 
 If all three are right, leave it alone. The automatic re-check keeps running for
 7 days after the last time `Verify now` failed. After that, one press of
