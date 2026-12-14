@@ -1,7 +1,7 @@
 ---
 title: How do I put my own domain on my app?
 description: "Add your own domain to a PivoCloud app: the order that works, the CNAME case for a subdomain, the ALIAS or A record (and, for some apps, TXT record) case for the root of your domain, what each status means, and what to do when the check says your DNS is not pointing here yet."
-last_verified: 2026-12-11
+last_verified: 2026-12-14
 ---
 
 ## Your own domain on an app
@@ -131,10 +131,11 @@ saved earlier.
 #### If your root domain already points at our address
 
 If you set up the root of your domain with an A record some time ago, your
-app is getting a new address and the root moves to a different setup: point
-`www` at the app's new address by `CNAME`, and set a redirect from the root to
-`www` at your registrar. The email we send you says whether `www` is missing from
-your app. The steps and the date the old address stops are on the
+app is getting a new address and the root moves to a different setup. If your DNS
+provider offers `ALIAS`, point the root at the app's new address with it, as in the
+case above. If it does not, point `www` at the app's new address by `CNAME`, and set
+a redirect from the root to `www` at your registrar. The email we send you says
+whether `www` is missing from your app. The steps and the date the old address stops are on the
 [new addresses page](/new-addresses). For a domain you are adding now, the A
 record case above is still the way.
 

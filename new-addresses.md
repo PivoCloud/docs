@@ -1,7 +1,7 @@
 ---
 title: Why did my app or database get a new address?
 description: "Your app or database now has a second, permanent address. What changed, the date the old address stops, and what to change for a database, an app, and your own domain."
-last_verified: 2026-11-15
+last_verified: 2026-12-14
 ---
 
 ## Your app or database has a new address
@@ -62,11 +62,15 @@ case is yours.
 - **The root of your domain** (for example `example.com`) **pointing at our
   address.** A root domain cannot use a CNAME at most DNS providers, so it moves
   to a different setup:
-  1. Point `www.example.com` by CNAME at the app's new address.
-  2. At your registrar or DNS provider, set a redirect from the root
-     `example.com` to `www.example.com`.
-  3. If the email says `www` is missing from your app, add `www.example.com` to
-     the app in the console, on the `Domains` tab, before you change the DNS.
+  - If your DNS provider offers `ALIAS`, `ANAME` or a `CNAME` at the root, point
+    `example.com` at the app's new address with it. The root then follows the app's
+    address by itself.
+  - If it does not:
+    1. If the email says `www` is missing from your app, add `www.example.com` to
+       the app in the console, on the `Domains` tab, before you change the DNS.
+    2. Point `www.example.com` by CNAME at the app's new address.
+    3. At your registrar or DNS provider, set a redirect from the root
+       `example.com` to `www.example.com`.
 - **A domain that already points at the new address.** Nothing to do.
 
 The [custom domains page](/apps/custom-domains) explains each record in detail.
