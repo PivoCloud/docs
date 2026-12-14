@@ -52,14 +52,15 @@ backend and press `Open console` again.
 | Database, Extensions | Turn the supported extensions on and off. | Yes |
 | Database, Roles | See the roles of the database and create new ones. | Yes |
 | Storage | Create buckets, upload and download files, and write the policies that decide who can read and write them. See [files](/pivobase/files). | Yes |
-| Realtime | Live changes pushed to your app. | Not yet |
+| Database, Publications, and the `Enable Realtime` toggle of a table | Choose which tables send their changes live to your app. See [live changes](/pivobase/realtime). | Yes |
+| Realtime inspector | Watch live messages from inside the console. | Not yet |
 | Edge Functions | Functions that run on the backend. | Not yet |
 | Logs and reports | Logs, usage reports and the advisors that read them. | Not yet |
 | Project settings that belong to the Supabase platform | Billing, compute size, custom domain, pausing a project. | Do not apply |
 
 A screen that does not work yet is still visible in the console, and you may see an
 error or an empty page on it. Nothing is broken on your backend when that happens.
-We work on Realtime and Edge Functions one at a time, and on logs and
+We work on Edge Functions and the Realtime inspector one at a time, and on logs and
 reports after them. We do not give dates here. The settings that belong to the Supabase
 platform do not apply to Pivobase, because the platform around your backend is
 PivoCloud: you pay, size and manage a backend from its page in the PivoCloud

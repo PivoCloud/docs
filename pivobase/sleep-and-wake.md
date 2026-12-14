@@ -1,12 +1,12 @@
 ---
 title: Why my backend sleeps and how it wakes
-description: "A Pivobase backend sleeps after 15 minutes with no request and wakes by itself on the next one. This page says what keeps a backend awake, what does not run while it sleeps, what Active and Sleeping mean on the backend page, and what to do when you get a 503 with Retry-After."
-last_verified: 2026-12-10
+description: "A Pivobase backend sleeps after 15 minutes with no request and no open live connection, and wakes by itself on the next one. What keeps a backend awake, what does not run while it sleeps, what Active and Sleeping mean, and what to do about a 503 with Retry-After."
+last_verified: 2026-12-14
 ---
 
 ## What sleeping is
 
-After 15 minutes with no request, your backend sleeps. Its database, its sign-up
+After 15 minutes with no request and no open live connection, your backend sleeps. Its database, its sign-up
 and login service and its REST API stop, so a backend that nobody uses takes no
 memory and uses none of your awake hours. The monthly price still applies;
 see [what a backend costs](/pivobase/pricing-and-limits).
@@ -16,7 +16,7 @@ URL and your keys do not change.
 
 ## What wakes it
 
-The next request wakes it, with no button to press. Three kinds of request do:
+The next request wakes it, with no button to press. Four kinds of request do:
 
 - **A request that carries your anon key or your service key.** This is every
   normal call from `supabase-js`, from your app or from your own server code.
@@ -27,6 +27,9 @@ The next request wakes it, with no button to press. Three kinds of request do:
   signed link, wakes it with no key, and the time it then stays awake counts
   toward your awake hours. See
   [links wake a sleeping backend](/pivobase/files#links-wake-a-sleeping-backend).
+- **A live connection that carries your anon key or your service key.** Opening
+  a live connection with `supabase-js` wakes the backend like any call with a
+  key. One without a key never does. See [live changes](/pivobase/realtime).
 
 A request with no valid key, to any other address, gets the same `401` answer as
 always and does not wake anything.
@@ -50,6 +53,7 @@ people use it. These keep it awake:
 - a request that is still running: a long request is never cut off by sleep
 - work we are doing on the backend for you that you asked for, for example while
   we regenerate its keys
+- an open live connection, see below
 
 Backups and upgrades do not keep a backend awake. A sleeping backend that has not
 been used since its last backup is left asleep. If it was used since, we start it
@@ -58,6 +62,21 @@ does not count as use, so you are not billed for it. A backend that nobody uses
 still sleeps on schedule.
 
 When the last activity is over, the 15 minutes start again.
+
+### Live connections
+
+An open live connection keeps the backend awake and uses awake hours, for as long
+as it stays open, even when nobody calls the REST API. A page left open all month
+uses the 400 included hours in about 17 days, and then the backend sleeps until
+the next period (see [sleeping because the awake hours ran out](#sleeping-because-the-awake-hours-ran-out)).
+Close the subscriptions you do not need with `removeChannel`. The 15 minutes start
+once the last live connection has closed and no request is running.
+
+When the backend is put to sleep while connections are open, because its hours ran
+out or it is suspended, `supabase-js` reconnects by itself once the backend is
+awake again. Changes made in about the first 30 seconds after it is awake again
+can be missed, so refetch your data after a reconnect, as
+[live changes](/pivobase/realtime#receive-changes-in-your-app) shows.
 
 ## What does not run while it sleeps
 

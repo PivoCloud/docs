@@ -1,7 +1,7 @@
 ---
 title: What does a Pivobase backend cost, and what happens at its limits?
-description: "A Pivobase backend costs 2,900 DA for 30 days and includes 400 awake hours, a 500 MB database and 1 GB of files. This page says what is included, what happens when the awake hours run out, how to free space when the database is full, and what happens when a renewal fails, with the three answers your app can receive."
-last_verified: 2026-12-10
+description: "A Pivobase backend costs 2,900 DA for 30 days and includes 400 awake hours, a 500 MB database and 1 GB of files, with live changes included. What is included, the live changes limits, what happens when awake hours run out, how to free space in a full database, and when a renewal fails."
+last_verified: 2026-12-14
 ---
 
 ## What is included
@@ -13,8 +13,9 @@ created at, even if the price of new backends changes later.
 
 Every 30 days period includes:
 
-- **400 awake hours.** A backend counts as awake while it answers requests, and
-  it sleeps after 15 minutes without one, as
+- **400 awake hours.** A backend counts as awake while it answers requests or
+  holds an open live connection. It sleeps 15 minutes after its last request or,
+  when a live connection was open, 15 minutes after the last one closed, as
   [why my backend sleeps and how it wakes](/pivobase/sleep-and-wake) explains.
   A sleeping backend uses none of the 400 hours.
 - **A database of 500 MB.** The size counts everything your database keeps on
@@ -48,6 +49,24 @@ in the new period. The count never shows more than your backend was awake.
 
 Charges for a backend are paid with Pivobase credit before they touch your wallet.
 See [Pivobase credit](/billing/credit-and-charges#pivobase-credit) for what that credit is and when it ends.
+
+## Live changes
+
+Every backend receives database changes, broadcast and presence live, with the
+same price. You choose which tables send changes, and nothing else needs to be
+switched on for your backend. Each backend has these limits:
+
+- **200 concurrent connections.**
+- **100 messages per second.**
+- **100 channel joins per second.**
+- **100 channels per connection.**
+- **20 presence messages per second.**
+- **256 KB broadcast payload.**
+- **1,024 KB database-change payload.**
+
+An open live connection keeps the backend awake and uses its awake hours: a page
+left open all month uses the 400 included hours in about 17 days. How to subscribe
+and what happens above a limit are on [live changes](/pivobase/realtime).
 
 ## When hours run out
 
