@@ -1,7 +1,7 @@
 ---
 title: Why my backend sleeps and how it wakes
 description: "A Pivobase backend sleeps after 15 minutes with no request and wakes by itself on the next one. This page says what keeps a backend awake, what does not run while it sleeps, what Active and Sleeping mean on the backend page, and what to do when you get a 503 with Retry-After."
-last_verified: 2026-11-30
+last_verified: 2026-12-10
 ---
 
 ## What sleeping is
@@ -16,13 +16,17 @@ URL and your keys do not change.
 
 ## What wakes it
 
-The next request wakes it, with no button to press. Two kinds of request do:
+The next request wakes it, with no button to press. Three kinds of request do:
 
 - **A request that carries your anon key or your service key.** This is every
   normal call from `supabase-js`, from your app or from your own server code.
 - **The links that finish a sign-in.** When a person is sent back to your
   backend to complete a login, that request wakes it too, even though it carries
   no key.
+- **Public and signed file links.** A link to a file in a public bucket, or a
+  signed link, wakes it with no key, and the time it then stays awake counts
+  toward your awake hours. See
+  [links wake a sleeping backend](/pivobase/files#links-wake-a-sleeping-backend).
 
 A request with no valid key, to any other address, gets the same `401` answer as
 always and does not wake anything.
@@ -32,9 +36,9 @@ seconds for a backend that was fully asleep. The request is held and then
 answered normally, so your app sees a slow first call and not an error. Every
 call after that runs at normal speed.
 
-The links that finish a sign-in wait for a shorter time than a call with a key. If
-the wake takes longer than that, the person sees a short page with
-`backend_waking` instead of your app. Pressing Sign in again a few seconds later
+The links that finish a sign-in, and file links, wait for a shorter time than a call with a key. If
+the wake takes longer than that, a sign-in link shows a short page with
+`backend_waking` instead of your app, and a file link answers `503` with the same code. Pressing Sign in again, or opening the link again, a few seconds later
 works.
 
 ## What keeps it awake
@@ -96,7 +100,9 @@ In rare cases the backend cannot answer right away, and the answer is `503` with
 - `backend_waking`: the backend was still starting when the wait ran out. Retry
   once.
 - `backend_busy`: the platform is very busy and could not start your backend at
-  this moment. Retry after a short wait.
+  this moment, or too many links without a key woke your backend in a short time
+  (see [links wake a sleeping backend](/pivobase/files#links-wake-a-sleeping-backend)).
+  Retry after the wait in `Retry-After`.
 - `backend_unavailable`: the backend failed to start a moment ago, and the
   platform waits before it tries again. Retry after the wait in `Retry-After`.
   The wait starts at 30 seconds and can grow to 5 minutes if the backend keeps

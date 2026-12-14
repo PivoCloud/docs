@@ -1,13 +1,19 @@
 ---
 title: "Backups: what is kept and how to restore"
 description: "Every Pivobase backend is backed up once a day and each backup is kept for 7 days. This page says how backups work for a sleeping backend, what is in a backup file, how to restore one yourself with psql, how to ask us to restore one, and what happens to backups when a backend is deleted."
-last_verified: 2026-11-26
+last_verified: 2026-12-10
 ---
 
 ## How backups work
 
-We back up the database of every backend once a day, and we keep each backup for
-7 days. You do not turn anything on and there is nothing to pay for.
+We back up the database and the files of every backend once a day, and we keep
+each backup for 7 days. You do not turn anything on and there is nothing to pay
+for.
+
+**The backup you download holds your database only.** Your files are backed up
+with it, and a restore we run for you brings the files back, but the downloaded
+file does not contain them. To get your files out yourself, use the short script
+in [download your files](files.md#download-your-files).
 
 The backend page has a `Backups` card. It lists your backups, newest first, with
 the date and time of each one and its size. Press `Download` on a row and your
@@ -19,7 +25,7 @@ A backup appears in the list only after we have checked that it can be restored.
 A backup that failed or did not pass the check is not listed.
 
 Opening the page and downloading a backup do not wake a sleeping backend. The
-list and the files come from our stored copies, not from your backend.
+list and the downloads come from our stored copies, not from your backend.
 
 ### A backend that sleeps
 

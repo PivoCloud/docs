@@ -1,7 +1,7 @@
 ---
 title: What does a Pivobase backend cost, and what happens at its limits?
-description: "A Pivobase backend costs 2,900 DA for 30 days and includes 400 awake hours and a 500 MB database. This page says what is included, what happens when the awake hours run out, how to free space when the database is full, and what happens when a renewal fails, with the three answers your app can receive."
-last_verified: 2026-11-30
+description: "A Pivobase backend costs 2,900 DA for 30 days and includes 400 awake hours, a 500 MB database and 1 GB of files. This page says what is included, what happens when the awake hours run out, how to free space when the database is full, and what happens when a renewal fails, with the three answers your app can receive."
+last_verified: 2026-12-10
 ---
 
 ## What is included
@@ -21,16 +21,21 @@ Every 30 days period includes:
   disk, including the write-ahead log that the database writes before it saves
   your data, not only the rows you can see in a table. A new backend already uses
   about 44 MB of it for its own tables.
+- **1 GB of files**, with up to 50 MB per file. Files are counted separately from
+  the database, in every bucket. See [files](/pivobase/files). When the 1 GB is
+  full, uploads are refused and downloads and deletes keep working, as
+  [when file storage is full](/pivobase/files#when-file-storage-is-full) explains.
 - **Backups.** One a day, each kept for 7 days. See
   [backups](/pivobase/backups).
 - **Room to clean up.** Above the 500 MB there is extra space. Your app's REST writes stop at 500 MB; other ways
   of writing, such as a database function, a sign-up or a direct SQL connection,
   continue into the extra space until the hard limit. The extra space is there so that freeing space, described
-  below, has room to work.
+  below, has room to work. Files need no such room: deleting a file gives its
+  space back at once, as [when file storage is full](/pivobase/files#when-file-storage-is-full) says.
 
-The backend page shows two meters, one for hours and one for size, and your
-backend page and an email warn you once at 50%, 80% and 100% of each, once per
-period.
+The backend page shows three meters, one for hours, one for the database size
+and one for files, and your backend page and an email warn you once at 50%, 80%
+and 100% of each, once per period.
 
 ### Counting awake hours
 
@@ -89,7 +94,9 @@ does not crash when it reaches that limit: it keeps running and keeps answering
 reads. Free space before you get there.
 
 Deleting rows does not return the space by itself. The space is given back only
-after the table is rewritten. Do it one table at a time, with the SQL editor in
+after the table is rewritten. Files are different: deleting a file frees its file
+space at once, with no rewrite
+([how to free file space](/pivobase/files#when-file-storage-is-full)). Do it one table at a time, with the SQL editor in
 the console or with `psql`:
 
 1. **Find the largest tables.** Run:
