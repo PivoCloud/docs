@@ -1,7 +1,7 @@
 ---
 title: How do I put my own domain on my app?
-description: "Add your own domain to a PivoCloud app: the order that works, the CNAME case for a subdomain, the ALIAS or A record (and, for some apps, TXT record) case for the root of your domain, what each status means, and what to do when the check says your DNS is not pointing here yet."
-last_verified: 2026-12-14
+description: "Add your own domain to a PivoCloud app: the order that works, the CNAME case for a subdomain, the ALIAS and TXT case for the root of your domain, the www and redirect route when your DNS provider has no ALIAS, what each status means, and what to do when the check says your DNS is not pointing here yet."
+last_verified: 2026-12-15
 ---
 
 ## Your own domain on an app
@@ -13,7 +13,7 @@ own. Both addresses keep working; the custom one is added, not swapped in.
 There are two cases and they need two different DNS records. A subdomain such
 as `shop.example.com` uses a `CNAME` record. The root of your domain, such as
 `example.com`, cannot carry a `CNAME` at most DNS providers, so it uses `ALIAS` where your DNS
-provider offers it, or an `A` record. Each case is written out below.
+provider offers it, or `www` and a redirect. Each case is written out below.
 
 ### Before you start
 
@@ -84,49 +84,42 @@ if it leads to that app's own address, directly or through other `CNAME` records
 of yours. A record that points anywhere else, including straight at a PivoCloud
 address that is not your app's, is not accepted for that app.
 
-### Case two: the root of your domain, using ALIAS or an A record
+### Case two: the root of your domain, using ALIAS
 
 This is the case where a name such as `example.com` cannot carry a `CNAME`,
 because most DNS providers do not allow one at the root of a domain. For a root
-domain the `Domains` tab does not lead with a `CNAME`, and adds a line saying
-that this is a root domain.
+domain the `Domains` tab adds a line saying that this is a root domain.
 
-If your DNS provider offers `ALIAS`, `ANAME` or a `CNAME` at the root (Cloudflare,
-Hostinger, Namecheap and others; Cloudflare calls it a `CNAME` at the
-root, or `@`), create it at `@` with your app's address as the value. Copy the
-value from the `ALIAS at the root` row of the `Domains` tab. It follows your app's
-address, so the root needs no edit when the address behind it changes.
+For an app with an address under `pivocloud.app`, the tab shows an `ALIAS at the
+root` row and a `TXT` record row. If your DNS provider offers `ALIAS`, `ANAME` or a
+`CNAME` at the root (Cloudflare, Hostinger, Namecheap and others;
+Cloudflare calls it a `CNAME` at the root, or `@`), create it at `@` with your
+app's address as the value. Copy the value from the `ALIAS at the root` row of
+the `Domains` tab. It follows your app's address, so the root needs no edit when
+the address behind it changes.
 
-A provider without `ALIAS` takes the `A` record instead. The value to copy is the
-one the `Domains` tab shows next to `A record` for that domain, again with a copy
-control beside it. Set a TTL of 300 seconds on it, so a later change reaches
-visitors in minutes.
+The second record is a `TXT` record. It has the name `_pivocloud.<your domain>`
+and, as its value, your app's own address. Both are in the `TXT record` row. It
+is how the check knows the domain belongs to your app and not to someone else
+whose root answers the same way. Create the `ALIAS` and the `TXT` record: the
+`ALIAS` alone never passes the check. A `TXT` record you just added can take up
+to an hour to be seen.
 
-For an app with an address under `pivocloud.app`, the root case needs a second
-record, and only appears when it is available for your app. The tab then shows
-an `ALIAS at the root` row, the `A` record and a `TXT` record. The `TXT` record has the name
-`_pivocloud.<your domain>` and, as its value, your app's own address. It is how
-the check knows the domain belongs to your app and not to someone else who points
-at the same address. The `TXT` record is needed with `ALIAS` and with the `A` record,
-because a root on `ALIAS` answers with the same server address as an `A` record.
-Create the `ALIAS` or the `A` record, and the `TXT` record. A `TXT` record you just added can take
-up to an hour to be seen.
+If your DNS provider offers none of `ALIAS`, `ANAME` or a `CNAME` at the root,
+use `www` instead. Add `www.example.com` as a subdomain with a `CNAME` record, as
+in the case above, and set a redirect from the root to `www` at your DNS
+provider.
 
-If the tab shows no `A` record for a root domain, the root case is not
-available for your app. The tab then shows the `CNAME` row and a line suggesting
-a subdomain such as `www.example.com`. Use a subdomain and, if you want the root
-to reach it too, use whatever redirect your DNS provider offers at the root.
+If the tab shows no `ALIAS at the root` row for a root domain, the root case is
+not available for your app. The tab then shows the `CNAME` row and a line naming
+`www`, and the `www` route above is the way. An app with an address under
+`apps.pivocloud.com` is never offered `ALIAS`, because that address is being
+replaced (see [your new addresses](/new-addresses)).
 
-An app with an address under `apps.pivocloud.com` uses the `A` record, not
-`ALIAS`, because that address is being replaced (see
-[your new addresses](/new-addresses)).
-
-A root domain points at the server your app runs on. A subdomain with a `CNAME`
-record only needs changing once, when we give your app a new address (see
+The `Domains` tab never asks you to type a server address. A subdomain with a
+`CNAME` record only needs changing once, when we give your app a new address (see
 [your new addresses](/new-addresses)), so `CNAME` on a subdomain, or `ALIAS` at the
-root, is what we recommend whenever you have the choice. If you use an `A` record, the value the `Domains` tab shows is
-the current one, so copy it from there again rather than trusting a value you
-saved earlier.
+root, is what we recommend whenever you have the choice.
 
 #### If your root domain already points at our address
 
@@ -136,8 +129,7 @@ provider offers `ALIAS`, point the root at the app's new address with it, as in 
 case above. If it does not, point `www` at the app's new address by `CNAME`, and set
 a redirect from the root to `www` at your registrar. The email we send you says
 whether `www` is missing from your app. The steps and the date the old address stops are on the
-[new addresses page](/new-addresses). For a domain you are adding now, the A
-record case above is still the way.
+[new addresses page](/new-addresses).
 
 ### What happens next, and what you will see
 
@@ -190,11 +182,12 @@ The check reports this:
 DNS does not point to PivoCloud yet
 ```
 
-The rest of that message tells you to set the record and try again. Three
+The rest of that message tells you to set the records shown on the `Domains` tab and try again. Three
 things to look at, in this order:
 
-- The record type matches the case you chose. A `CNAME` where the root needs an
-  `A` record, or the reverse, fails the check even though the value is right.
+- The record type matches the case you chose. A `CNAME` where the root needs
+  `ALIAS` (or the `www` route), or the reverse, fails the check even though the
+  value is right.
 - The value matches what the `Domains` tab shows for that domain today. Copy it
   again rather than trusting a value you saved earlier.
 - Enough time has passed. A DNS change is not instant: it can take as long as
@@ -214,7 +207,7 @@ the record to set, and none of them names a server:
   domain the message reads:
 
   ```text
-  This domain points at a PivoCloud server this app does not run on. Set its A record to <ip> and try again.
+  This domain points at a PivoCloud server this app does not run on. Point its ALIAS record at <your app's address>, keep the TXT record, and try again.
   ```
 
   and for a subdomain it reads:
@@ -226,33 +219,33 @@ the record to set, and none of them names a server:
   Change the record to the value in the message, which is also the value the
   `Domains` tab shows for that domain.
 
-- The A record is right but the `TXT` record is missing or names another app.
-  The message reads:
+- The root already reaches your app but the `TXT` record is missing or names
+  another app. The message reads:
 
   ```text
-  The A record is right. Add the TXT record <name> with the value <value> so we know this domain belongs to this app, then try again.
+  This root domain already reaches this app. Add the TXT record <name> with the value <value> so we know this domain belongs to this app, then try again.
   ```
-
-  On `ALIAS` the message still says "The A record is right", because that is how
-  your root answers.
 
   Add that `TXT` record exactly as written. The name and the value are the ones
   shown in the `TXT record` row on the `Domains` tab. It can take up to an hour
   to be seen, so give it time before you change anything else.
 
-- A root domain whose records do not match for any other reason. The message
-  reads:
+- A root domain whose records do not match for any other reason. For an app with
+  an address under `pivocloud.app` the message reads:
 
   ```text
-  <your domain> is a root domain, so it needs an A record set to <ip>. Most DNS providers do not allow a CNAME record at the root.
+  <your domain> is a root domain, so it needs an ALIAS record pointing at <your app's address> and a TXT record <name> set to <value>. If your DNS provider has no ALIAS, add its www name here with a CNAME record and redirect the root to www at your DNS provider.
   ```
 
-  For an app with an address under `pivocloud.app` it asks for the `A` record
-  and the `TXT` record together instead, for example
-  `<your domain> is a root domain, so it needs an A record set to <ip>`
-  followed by the `TXT` record name and value to set. Set the records the
-  message names. If your DNS provider will not let you set an `A` record at the
-  root, use a subdomain and the `CNAME` case instead.
+  Set the records the message names, or use the `www` route it describes. For
+  any other root domain the message reads:
+
+  ```text
+  <your domain> is a root domain. Most DNS providers do not allow a CNAME record at the root, so add its www name here with a CNAME record and redirect the root to www at your DNS provider.
+  ```
+
+  This one also appears for a root domain whose app address is not known to the
+  check. In both cases the `www` route works with any DNS provider.
 
 Two other messages can appear when you add or verify a domain:
 
