@@ -1,7 +1,7 @@
 ---
 title: What does a Pivobase backend cost, and what happens at its limits?
-description: "A Pivobase backend costs 2,900 DA for 30 days and includes 400 awake hours, a 500 MB database and 1 GB of files, with live changes included. What is included, the live changes limits, what happens when awake hours run out, how to free space in a full database, and when a renewal fails."
-last_verified: 2026-12-14
+description: "A Pivobase backend costs 2,900 DA for 30 days and includes 400 awake hours, a 500 MB database and 1 GB of files, with live changes and 500,000 function calls included. What is included, the live changes limits, what happens when awake hours run out, how to free space in a full database, and when a renewal fails."
+last_verified: 2026-12-15
 ---
 
 ## What is included
@@ -26,6 +26,9 @@ Every 30 days period includes:
   the database, in every bucket. See [files](/pivobase/files). When the 1 GB is
   full, uploads are refused and downloads and deletes keep working, as
   [when file storage is full](/pivobase/files#when-file-storage-is-full) explains.
+- **Function calls: 500,000.** Every call to one of your server functions counts as one call. Extra calls are never
+  charged: when the 500,000 are used, function calls are refused until the next period, as
+  [when function calls run out](#when-function-calls-run-out) explains. See [server functions](/pivobase/functions).
 - **Backups.** One a day, each kept for 7 days. See
   [backups](/pivobase/backups).
 - **Room to clean up.** Above the 500 MB there is extra space. Your app's REST writes stop at 500 MB; other ways
@@ -34,9 +37,9 @@ Every 30 days period includes:
   below, has room to work. Files need no such room: deleting a file gives its
   space back at once, as [when file storage is full](/pivobase/files#when-file-storage-is-full) says.
 
-The backend page shows three meters, one for hours, one for the database size
-and one for files, and your backend page and an email warn you once at 50%, 80%
-and 100% of each, once per period.
+The backend page shows four meters, one for hours, one for the database size,
+one for files and one for function calls, and your backend page and an email warn
+you once at 50%, 80% and 100% of each, once per period.
 
 ### Counting awake hours
 
@@ -68,6 +71,13 @@ An open live connection keeps the backend awake and uses its awake hours: a page
 left open all month uses the 400 included hours in about 17 days. How to subscribe
 and what happens above a limit are on [live changes](/pivobase/realtime).
 
+## Server functions
+
+Every backend can run up to 100 server functions. Each function can be up to 20 MB once packed, and a call can use
+256 MB of memory, 2 seconds of CPU time and 150 seconds from start to end. Outgoing requests from your functions and
+your database have their own limits. All of them, and what a caller receives at each one, are on
+[server functions](/pivobase/functions#limits).
+
 ## When hours run out
 
 When a period has used its 400 awake hours, your backend goes to sleep and stays
@@ -95,6 +105,16 @@ You have two choices:
 
 If your wallet cannot pay for the next period, the page shows how much is missing
 and offers `Top up`.
+
+## When function calls run out
+
+When a period has used its 500,000 function calls, calls to your functions are refused until the next period starts.
+Only function calls stop. Your database, sign-in, files and API keep working, and you can still deploy functions and
+change secrets. You are not charged for extra calls, and there is nothing to buy.
+
+A refused call is answered `402` with the code `function_calls_used_up`. The backend page and an email warn you at 50%,
+80% and 100% of the calls, and the page says when the next period starts. The exact answer is on
+[server functions](/pivobase/functions#when-function-calls-run-out).
 
 ## Free space in your database
 

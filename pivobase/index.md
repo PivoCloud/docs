@@ -1,7 +1,7 @@
 ---
 title: What is a Pivobase backend
 description: "A Pivobase backend gives your supabase-js or Lovable app a database, sign-up and login, and an API. It is in beta. This page says what works now, what does not work yet, and what to expect from sign-ups and logins."
-last_verified: 2026-11-26
+last_verified: 2026-12-15
 ---
 
 ## What a Pivobase backend is
@@ -58,6 +58,8 @@ backend a few minutes later.
   through the built-in sender or your own Brevo or Resend key. See
   [How your backend sends emails to your users](/pivobase/auth-emails) and
   [Sign-up and URL settings](/pivobase/auth-settings).
+- Server functions, deployed from the console or by your AI tool and called with `supabase.functions.invoke`, with
+  secrets, a key check per function, database webhooks and the last calls with their logs: [server functions](/pivobase/functions).
 - A console for each backend, to see and change your tables, run SQL, write policies
   and manage users: [How do I see and change my Pivobase data in the console](/pivobase/console).
 

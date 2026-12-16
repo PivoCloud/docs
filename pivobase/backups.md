@@ -21,6 +21,12 @@ browser saves that backup as one file, named like
 `my-backend-backup-2026-11-26-0312.tar.gz`. The time in the name is the time the
 backup was taken, in UTC.
 
+Your server functions are kept with the backup as well: their source code and
+their deployed versions. We store them with your database copy, so do not put a
+secret in the code of a function. Keep it in the secrets of your backend: those
+are stored encrypted and are not part of the stored copy of your functions. A
+restore we run for you brings your functions back with your database.
+
 A backup appears in the list only after we have checked that it can be restored.
 A backup that failed or did not pass the check is not listed.
 

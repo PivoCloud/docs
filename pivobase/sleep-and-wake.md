@@ -1,7 +1,7 @@
 ---
 title: Why my backend sleeps and how it wakes
 description: "A Pivobase backend sleeps after 15 minutes with no request and no open live connection, and wakes by itself on the next one. What keeps a backend awake, what does not run while it sleeps, what Active and Sleeping mean, and what to do about a 503 with Retry-After."
-last_verified: 2026-12-14
+last_verified: 2026-12-15
 ---
 
 ## What sleeping is
@@ -16,7 +16,7 @@ URL and your keys do not change.
 
 ## What wakes it
 
-The next request wakes it, with no button to press. Four kinds of request do:
+The next request wakes it, with no button to press. Five kinds of request do:
 
 - **A request that carries your anon key or your service key.** This is every
   normal call from `supabase-js`, from your app or from your own server code.
@@ -30,19 +30,23 @@ The next request wakes it, with no button to press. Four kinds of request do:
 - **A live connection that carries your anon key or your service key.** Opening
   a live connection with `supabase-js` wakes the backend like any call with a
   key. One without a key never does. See [live changes](/pivobase/realtime).
+- **A call to a server function whose key check is off.** It wakes the backend with
+  no key, and shares the allowance for calls without a key. See
+  [the key check](/pivobase/functions#the-key-check).
 
 A request with no valid key, to any other address, gets the same `401` answer as
-always and does not wake anything.
+always and does not wake anything. So does a call with no key to a server function
+whose key check is on.
 
 The first answer after a sleep takes a few seconds. We measured about 3 to 4
 seconds for a backend that was fully asleep. The request is held and then
 answered normally, so your app sees a slow first call and not an error. Every
 call after that runs at normal speed.
 
-The links that finish a sign-in, and file links, wait for a shorter time than a call with a key. If
-the wake takes longer than that, a sign-in link shows a short page with
-`backend_waking` instead of your app, and a file link answers `503` with the same code. Pressing Sign in again, or opening the link again, a few seconds later
-works.
+The links that finish a sign-in, file links and calls to a function with the key check off wait for a shorter time
+than a call with a key. If the wake takes longer than that, a sign-in link shows a short page with `backend_waking`
+instead of your app, and a file link or a function call answers `503` with the same code. Pressing Sign in again, or
+opening the link again, a few seconds later works.
 
 ## What keeps it awake
 
@@ -119,7 +123,7 @@ In rare cases the backend cannot answer right away, and the answer is `503` with
 - `backend_waking`: the backend was still starting when the wait ran out. Retry
   once.
 - `backend_busy`: the platform is very busy and could not start your backend at
-  this moment, or too many links without a key woke your backend in a short time
+  this moment, or too many links and function calls without a key woke your backend in a short time
   (see [links wake a sleeping backend](/pivobase/files#links-wake-a-sleeping-backend)).
   Retry after the wait in `Retry-After`.
 - `backend_unavailable`: the backend failed to start a moment ago, and the

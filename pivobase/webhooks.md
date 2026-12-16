@@ -1,7 +1,7 @@
 ---
 title: Webhooks and a sleeping backend
 description: "What a webhook sender sees when it calls a Pivobase backend that is asleep: the request is held while the backend wakes, what a 503 with Retry-After means, what to set in the sender, and how to avoid storing the same event twice."
-last_verified: 2026-11-30
+last_verified: 2026-12-15
 ---
 
 ## What happens when a webhook reaches a sleeping backend
@@ -30,6 +30,26 @@ Several requests can arrive while one backend wakes. Each of them waits up to it
 - `402` when the backend is suspended or out of awake hours. See [Sleeping because the awake hours ran out](/pivobase/sleep-and-wake#sleeping-because-the-awake-hours-ran-out).
 
 Retry `503` answers and timeouts. Never retry a `402`, because it does not clear by itself.
+
+## A function as a webhook target
+
+A [server function](/pivobase/functions) can receive the webhook, so your backend handles the event without any other
+server. There are two addresses, and each function's page in the console shows both:
+
+- **From outside, the public address.** A payment partner or a bot calls your backend's address followed by
+  `/functions/v1/` and the function's name. These senders cannot send your key, so turn off `Check the caller's key`
+  for that function and check the sender's signature in your function's code. A call to a function with the check off
+  wakes a sleeping backend like any webhook above, and shares the allowance for calls without a key.
+- **From your own database, the `URL for database webhooks`.** A database webhook or a `pg_net` call runs inside your
+  database, where the public address does not work. Copy the second address of the function's page into the webhook.
+  It works from your own database only. The call is checked and counted like any other: if the function's key check is
+  on, send the anon key or the service key in the `apikey` header from the database, or turn off the check for that
+  function. Without a key the answer is `401`. Every call that reaches the function counts against your 500,000 calls.
+  The [functions page](/pivobase/functions#database-webhooks) shows an example.
+
+A function can also be called with the key, from a sender that can set a header: send the anon key in the `apikey`
+header, as the [functions page](/pivobase/functions#call-a-function) shows. The retry advice above applies to a function
+too.
 
 ## The same event twice
 

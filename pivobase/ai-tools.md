@@ -53,6 +53,7 @@ This project uses the Pivobase backend named my-backend, at https://my-backend.p
 
 - Use the Pivobase connector for this backend for every database change: tables, columns, policies, functions and data.
 - Run SQL yourself through the connector. Never ask me to paste SQL into a console or a SQL editor.
+- Deploy server functions in supabase/functions through the connector. Set their secrets on the PivoCloud page, never in code.
 ```
 
 ## Lovable
@@ -168,6 +169,14 @@ tool reads reaches your AI provider.
 If your tables hold personal data, do not let the tool reach that backend. Approve only the backends that have no
 personal data, or lock the tool to one of them.
 
+## Server functions
+
+Your tool can list your server functions, read one and deploy one, with the tools `list_edge_functions`,
+`get_edge_function` and `deploy_edge_function`. A function it deploys is live at once, under the same limits as a
+deploy from the console: up to 20 MB for a function, and `index.ts` as its entry file. A read-only connection can list
+and read functions and is refused a deploy. A deploy from a tool sets the key check to what the tool sends, and to on when it sends nothing. So a tool that redeploys a webhook function must send the setting again, or the sender gets `401`. Secrets are set on the `Secrets` tab of the Functions page, never through
+a tool, and a tool never receives the service key. See [server functions](/pivobase/functions).
+
 ## Migrations and backups
 
 Before your tool applies a migration, PivoCloud makes sure a backup of your backend from the last 15 minutes
@@ -218,7 +227,8 @@ off for Pivobase, or when the machine your backend runs on cannot serve them yet
 ## What is not available yet
 
 - Logs. A tool that asks for them gets `Logs are not available on Pivobase yet.`
-- Storage, edge functions and branching.
+- Storage and branching.
+- Setting a function's secrets. Do that on the `Secrets` tab of the Functions page.
 - A read-only connection lists only the read tools known when this Pivobase release shipped, so a read tool
   Supabase adds later appears on read-only connections after the next Pivobase update. Read and write
   connections get a new tool with the same update.
