@@ -1,7 +1,7 @@
 ---
 title: Why did my deploy fail?
 description: "The messages PivoCloud shows when a deploy does not work, what each one really means, and what to change. Search this page for the exact sentence you were shown and it will take you to that failure."
-last_verified: 2026-11-25
+last_verified: 2026-12-16
 ---
 
 ## What the red panel shows
@@ -25,6 +25,15 @@ The same explanation appears wherever the console reports the failure: on the
 `Deployment logs` tab under `Deployment Failed`, and in the message under your
 variables after a save that failed. A deploy that a newer push replaced reads
 `Replaced` rather than failed, and shows no red panel.
+
+When a build fails, the panel can also show one more line, under the label
+`From your build log`. PivoCloud does not write that line. It is copied from
+your own build output, with the values of your variables blanked as in the log,
+and it is PivoCloud's best pick of the line that caused the failure. When
+PivoCloud is not sure which line it was, it shows no line, and the full log is on
+the `Deployment logs` tab. A long line is cut. The same block appears in the
+yellow message when a redeploy fails to build and the previous version keeps
+running.
 
 The build log underneath is the build's own output. PivoCloud shows it in full
 and blanks only the values of your app's variables. It is the place to look for
@@ -350,11 +359,19 @@ The latest build of this app failed, so the new version never started.
 Read the build logs in the console, fix what stops the build, then use Redeploy.
 ```
 
-**This panel stays general on purpose.** The build ran and something inside your
-own Dockerfile failed: a package that would not install, a compile error, a
+**PivoCloud's two sentences stay general on purpose.** The build ran and
+something in it failed: a package that would not install, a compile error, a
 command that returned non-zero. PivoCloud has no opinion about what your build
-does, so it has nothing to add. Read the build log from the bottom upwards. The
-last command that ran before the failure is the one to look at.
+does, so the sentences say only that the build failed. When the panel shows a
+line under `From your build log`, start there: it is the line your own build
+printed when it stopped. When there is no such line, read the build log from the
+bottom upwards. The last command that ran before the failure is the one to look
+at.
+
+A common example is `Error: DATABASE_URL is required` during a build. It means
+your code reads that variable while it builds, and the variables you saved in the
+console are not available then. See the limits in
+[Can I deploy without a Dockerfile?](/apps/deploy-without-a-dockerfile#limits).
 
 If your repository uses symlinks, special files or a `.dockerignore`, read
 [Can my repository contain symlinks?](/apps/symlinks) for how PivoCloud treats

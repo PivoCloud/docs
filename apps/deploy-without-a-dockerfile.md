@@ -1,7 +1,7 @@
 ---
 title: Can I deploy without a Dockerfile?
 description: "Deploy a Laravel, Node, Python or Go repository with no Dockerfile: when PivoCloud builds it for you, the port, start commands and language versions, how Laravel gets its key and database, and the limits you should know before you start."
-last_verified: 2026-11-08
+last_verified: 2026-12-16
 ---
 
 ## Deploy without a Dockerfile
@@ -136,10 +136,19 @@ real visitors for the same reason.
 
 Know these before you choose this way:
 
-- **No variables at build time.** Your variables exist when the app runs, not
-  while it builds. A value that your build bakes into the code, such as
-  `VITE_*` or `NEXT_PUBLIC_*`, is not set during the build, so it is not in the
-  built files. If your app needs those, build it with a Dockerfile.
+- **No variables at build time.** The variables you save in the console are
+  not available during any build, with a Dockerfile or without one. Your app
+  receives them when it runs. A build that stops on a missing variable, such as
+  `Error: DATABASE_URL is required`, is this case. Two cases, and what to do
+  today:
+  - A value that is not a secret and must be in the built files, such as a
+    public API address in `NEXT_PUBLIC_*` or `VITE_*`: deploy with a Dockerfile
+    and write the value in it, with an `ENV` line before the build command. To
+    change it, change the Dockerfile and deploy again.
+  - A secret, such as `DATABASE_URL`: save it in the console, and make your code
+    read it only when the app runs, for example inside the request handler or on
+    first use, not when the file is loaded. Never write a secret in a
+    Dockerfile, because it stays in your repository and in the image.
 - **No build secrets.** If your `railpack.json` lists build secrets, the deploy
   fails. Remove them from `railpack.json`, or add a Dockerfile. Then deploy again.
 - **Files on local disk are lost on redeploy.** Uploaded files, for example in
