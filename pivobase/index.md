@@ -1,7 +1,7 @@
 ---
 title: What is a Pivobase backend
 description: "A Pivobase backend gives your supabase-js or Lovable app a database, sign-up and login, and an API. It is in beta. This page says what works now, what does not work yet, and what to expect from sign-ups and logins."
-last_verified: 2026-12-15
+last_verified: 2026-12-18
 ---
 
 ## What a Pivobase backend is
@@ -58,6 +58,14 @@ backend a few minutes later.
   through the built-in sender or your own Brevo or Resend key. See
   [How your backend sends emails to your users](/pivobase/auth-emails) and
   [Sign-up and URL settings](/pivobase/auth-settings).
+- Login with Google for your users, once you paste your Google client ID and secret:
+  [How to let your users log in with Google](/pivobase/google-login).
+- Files: upload, download and share them from `supabase-js`, under storage policies you
+  write: [Files: upload, download and share with supabase-js](/pivobase/files).
+- Live changes: your app receives your database's changes, broadcast and presence:
+  [Live changes](/pivobase/realtime).
+- Your AI coding tool, connected once for your account, creates and changes tables on the
+  backend of the project it works in: [How do I connect my AI coding tool to my Pivobase backends](/pivobase/ai-tools).
 - Server functions, deployed from the console or by your AI tool and called with `supabase.functions.invoke`, with
   secrets, a key check per function, database webhooks and the last calls with their logs: [server functions](/pivobase/functions).
 - A console for each backend, to see and change your tables, run SQL, write policies
