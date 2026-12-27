@@ -8,7 +8,7 @@ These are the questions people ask most before they move an app or a database to
 
 ## Running in production {#production}
 
-PivoCloud runs in two datacenters in Algeria. We test restores regularly, and pivocloud.com shows the latest result when there is one. If your app’s main process stops, your app restarts by itself. You reach support by phone, WhatsApp or email, and the pricing page shows how fast each plan gets a first reply.
+PivoCloud runs in two datacenters in Algeria. We test restores regularly, and pivocloud.com shows the latest result when there is one. If your app’s main process stops, your app restarts by itself. You reach support from the console, or by phone, WhatsApp or email, and the pricing page shows how fast each plan gets a first reply.
 
 Read about the [weekly restore drill](/databases/recovery#weekly-restore-drill), [what happens at a plan’s limits](/plans-and-limits), [how to get help](/getting-help) and the [pricing page](https://pivocloud.com/pricing).
 

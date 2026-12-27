@@ -1,7 +1,7 @@
 ---
 title: Getting help
 description: "How to reach PivoCloud support: open a ticket from Support in the console, call the support number, send a WhatsApp message, or write to the support email address."
-last_verified: 2026-12-25
+last_verified: 2026-12-26
 ---
 
 ## Getting help
@@ -20,7 +20,9 @@ We usually answer within one working day.
 
 The answer comes to you by email, and you can also read it in the ticket, under **Support**.
 
-To add something, open a new ticket. We do not receive replies to the email.
+To add something, open the ticket under **Support**, write under **Your message** and choose **Send message**. We do not receive replies to the email.
+
+When you need nothing more, choose **Close ticket** in the ticket. Writing again reopens it, however long after.
 
 ### Call
 
