@@ -97,7 +97,7 @@ your backend shows the backend as active, press `Open console` on that page agai
 | `Your backend is busy right now. Try again in a moment.` | The backend is regenerating keys, restoring or upgrading. Try again when its page shows it as active. |
 | `The console is not available right now. Try again in a few minutes.` | Wait a few minutes and press `Open console` again. Your backend and your app are not affected. |
 | `Your console could not start` | Press `Try again`. If it keeps failing, contact support. |
-| `This change was refused` | A change reached the console from outside its own tab. Open the console from the page of your backend and make the change there. |
+| `This request was refused` | A request for your data, or a change to it, reached the console from outside its own tab. Open the console from the page of your backend and try again there. |
 
 ## What is kept
 
