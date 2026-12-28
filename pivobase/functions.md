@@ -195,6 +195,8 @@ What a caller receives when a limit or a rule stops a call, and what the caller 
 | The function used more memory or CPU time than allowed, or ran too long | `546`, `Function failed due to not having enough compute resources (please check logs)` | Look at the function's last calls, then make it lighter. |
 | The function did not answer within 150 seconds | `504`, `Request idle timeout limit (150s) reached` | Make the work shorter, or run it in the background. |
 | The function failed to start | `503`, `Function failed to start (please check logs)` | Look at the function's last calls, fix the code and deploy again. |
+| No worker was free to start the function | `503`, code `WORKER_UNAVAILABLE` | Call again a little later. |
+| The function was stopped while it was handling the call | `503`, code `WORKER_RECLAIMED` or `WORKER_REQUEST_CANCELLED` | Part of the work may already be done. Check that before you call again. |
 | The platform has no room to start your functions | `503`, code `backend_busy` (see [below](#when-functions-are-busy)) | Call again after the time in `Retry-After`. |
 
 A call refused at the gate is not counted against your 500,000 calls: the `401` for a call with no key, the `402`
