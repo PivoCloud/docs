@@ -143,8 +143,9 @@ the old key has not stopped yet. The new key already works. We keep trying to st
 old one, and you have nothing to do.
 
 You cannot get a new key while the bucket is being set up, while it is disabled, while its
-app is suspended or while it is being deleted. The `Bucket actions` menu says which of these
-applies.
+app is suspended or while it is being deleted. The `Bucket actions` menu gives the reason when
+the bucket's address is still being prepared, the bucket is disabled or the app is suspended.
+While the bucket is being created or deleted, the menu is not shown.
 
 We can also take a bucket down ourselves, for example after a report of abuse. A bucket we
 took down shows as disabled, and you cannot delete it. To know why, open a ticket from

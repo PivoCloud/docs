@@ -9,7 +9,7 @@ last_verified: 2026-11-30
 Pivobase is in beta. We are still building it, and we want you to use it and tell us what you find.
 
 - **There is no uptime promise.** We do not promise any availability level for Pivobase during the beta. A backend can be slow or unavailable, so do not run something that must never stop on it yet.
-- **Pivobase can change.** Features can change or move while the beta runs. We list changes on the [What's new](/whats-new/2026-11-30) page.
+- **Pivobase can change.** Features can change or move while the beta runs. We list changes on the [What's new](/whats-new/2026-12-18) page.
 - **The price of new backends can change.** A backend keeps the price it was created at. See [what a backend costs](/pivobase/pricing-and-limits).
 
 ## Limits during the beta
