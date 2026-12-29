@@ -140,9 +140,10 @@ Prices and resources of every plan and tier are on
 
 ## When we change our plans
 
-Apps and databases you buy before 31 December 2026 keep their price and
+Apps and databases you buy on or before 31 January 2027 keep their price and
 resources as long as the subscription stays active.
 
-Anything you buy after that date has no such promise, and its price may change
+31 January 2027 is the last day that counts (Algiers time). Anything you buy
+after that date has no such promise, and its price may change
 later. When you move an app to another plan, it takes that plan as it is on that
 day.

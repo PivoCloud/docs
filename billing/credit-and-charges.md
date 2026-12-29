@@ -1,6 +1,6 @@
 ---
 title: What does it cost, and when am I charged?
-description: "How PivoCloud credit works in Algerian dinars: adding credit and who approves it, a starting credit claim that is waiting for review, where to find the price of every app plan and database tier, when a charge happens and how long a paid period runs, what the 31 December 2026 promise covers, and what happens if your balance runs out."
+description: "How PivoCloud credit works in Algerian dinars: adding credit and who approves it, a starting credit claim that is waiting for review, where to find the price of every app plan and database tier, when a charge happens and how long a paid period runs, what the 31 January 2027 promise covers, and what happens if your balance runs out."
 last_verified: 2026-11-30
 ---
 
@@ -298,14 +298,15 @@ tier it was created on.
 
 ### Your price does not change under you
 
-Apps and databases you buy before 31 December 2026 keep their price and
+Apps and databases you buy on or before 31 January 2027 keep their price and
 resources as long as the subscription stays active.
 
-An app or database counts as bought when you chose its plan or tier before that
-date and your account had an approved real top-up before it. A top-up that is
-still waiting for review at that date does not count. Free credit alone does not
-count either. Anything bought after that date has no such promise, and its price
-may change later.
+31 January 2027 is the last day that counts: the offer ends when that day ends,
+Algiers time. An app or database counts as bought when you chose its plan or tier
+by then and your account had an approved real top-up by then. A top-up that is
+still waiting for review at that moment does not count. Free credit alone does not
+count either. Anything bought from 1 February 2027 has no such promise, and its
+price may change later.
 
 When you change an app's plan, the app takes the new plan's resources as they
 stand on the day you change it, and its price from your next billing cycle. A
