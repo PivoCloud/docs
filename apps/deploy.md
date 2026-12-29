@@ -227,8 +227,9 @@ sentence, with everything you typed still in place:
 
 `We couldn't set up your address. Try again in a few minutes.`
 
-Press `Create App` again after a few minutes. If it keeps failing, contact
-support and quote that sentence.
+Press `Create App` again after a few minutes. If it keeps failing, open a
+ticket from **Support** in the console and quote that sentence in it
+([getting help](/getting-help)).
 
 If PivoCloud has no capacity left for a new app when you press `Create App`, no
 app is created, nothing is charged, and the form shows this sentence, with
@@ -236,8 +237,8 @@ everything you typed still in place:
 
 `PivoCloud is at capacity right now. Your app was not created and nothing was charged. Try again in a few hours, or contact PivoCloud support.`
 
-Try again in a few hours. If you need the app sooner, contact PivoCloud support
-and quote that sentence.
+Try again in a few hours. If you need the app sooner, open a ticket and quote
+that sentence in it.
 
 ### Deploying without the GitHub App
 

@@ -51,8 +51,10 @@ when the database grows past its included storage. See
 [When your app or database stays near a limit](#near-limit-hint). Your database is not blocked, and you are not
 charged anything extra without talking to us first.
 
-**How to move up.** Write to us and we move the database to a higher tier. See
-[Moving up](#moving-up).
+**How to move up.** Open a ticket from **Support** in the console and we move the
+database to a higher tier. On the highest tier there is none to move to, so say in
+the ticket what you need. See [Moving up](#moving-up) and
+[getting help](/getting-help).
 
 ## Files in a bucket
 
@@ -100,9 +102,10 @@ first one in this list.
 - **Storage past included.** A database only. It shows as soon as the latest measurement is above the included storage.
 
 **What to do.** For an app, choose `Change plan` on the message, or open the app,
-choose `More actions`, then `Change plan`. For a database, write to us and we
-move it to a higher tier. How to reach us is on
-[how do I get help](/getting-help). The link `See usage` on the message opens the
+choose `More actions`, then `Change plan`. For a database, choose `Write to us`
+on the message, or open a ticket from **Support** in the console
+([getting help](/getting-help)). We move it to a higher tier. On the highest tier
+there is none to move to, so say in the ticket what you need. The link `See usage` on the message opens the
 Usage tab with the graphs the message is computed from.
 
 **When it does not show.** It never shows for the plan or tier with the most
@@ -127,11 +130,10 @@ your bill, are on
 [what does each button on my app page do](/apps/manage). Choosing the plan the
 app is already on changes nothing.
 
-**A database** cannot change tier from the console today. Contact support and we
-move it to the higher tier. Moving a database to a higher tier means a new
-database on that tier, with a new connection string and that tier's price. How
-to reach us is on
-[how do I get help](/getting-help).
+**A database** cannot change tier from the console today. Open a ticket from
+**Support** in the console and we move it to the higher tier (see
+[getting help](/getting-help)). Moving a database to a higher tier means a new
+database on that tier, with a new connection string and that tier's price.
 
 Prices and resources of every plan and tier are on
 [the pricing page](https://pivocloud.com/pricing).

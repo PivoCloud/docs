@@ -1,14 +1,14 @@
 ---
 title: Getting help
-description: "How to reach PivoCloud support: open a ticket from Support in the console, call the support number, send a WhatsApp message, or write to the support email address."
-last_verified: 2026-12-27
+description: "Open a ticket from Support in the console. If you have no account yet or cannot sign in, call us, send a WhatsApp message or write an email."
+last_verified: 2026-12-28
 ---
 
 ## Getting help
 
-You can reach PivoCloud support four ways. Pick the one that suits you.
+If you have an account, open a ticket from the console. If you do not have one yet, or if you cannot sign in, use the phone, WhatsApp or email.
 
-### Ask from the console
+### Open a ticket
 
 1. Open **Support** in the menu of the console, then choose **Open a ticket**.
 2. Under **Which service is it about?**, choose the service, or **Something else**.
@@ -32,15 +32,19 @@ To add something, open the ticket under **Support**, write under **Your message*
 
 When you need nothing more, choose **Close ticket** in the ticket. Writing again reopens it, however long after.
 
-### Call
+On the Studio app plan, you can also reach us on WhatsApp. The number is below.
+
+### If you have no account yet or cannot sign in
+
+#### Call
 
 Call [+213 770 76 76 41](tel:+213770767641). On a phone, selecting the number
 starts the call.
 
-### WhatsApp
+#### WhatsApp
 
 Send a message on WhatsApp to the same number. [Open the chat](https://wa.me/213770767641).
 
-### Email
+#### Email
 
 Write to [contact@pivocloud.com](mailto:contact@pivocloud.com).

@@ -12,7 +12,8 @@ without changes to how you call them.
 
 File storage is beta, by invitation. If your account has been invited, an app has a
 `Files` tab. If it does not, storage is not open to your account yet and there is nothing
-to enable. To ask for it, write to contact@pivocloud.com. To report abuse of a bucket,
+to enable. To ask for it, open a ticket from **Support** in the console
+([getting help](/getting-help)). To report abuse of a bucket,
 write to abuse@pivocloud.com.
 
 An app has one bucket. Its name is chosen for you and cannot be changed. Files are private:
@@ -146,8 +147,8 @@ app is suspended or while it is being deleted. The `Bucket actions` menu says wh
 applies.
 
 We can also take a bucket down ourselves, for example after a report of abuse. A bucket we
-took down shows as disabled, and you cannot delete it. To know why, write to
-contact@pivocloud.com.
+took down shows as disabled, and you cannot delete it. To know why, open a ticket from
+**Support** in the console. See [getting help](/getting-help).
 
 ## Delete a bucket
 
@@ -163,8 +164,9 @@ is deleted and asks you to type the bucket's name to confirm.
 The name is never given to another bucket. The tab shows `Deleting` while the files are
 removed, which can take a while for a large bucket. It updates by itself, and we send you an
 email when the deletion is done. If the tab still says `Deleting` after a long wait, reload
-the page to check again. If a bucket says `Could not be deleted`, write to
-contact@pivocloud.com and we finish it.
+the page to check again. If a bucket says `Could not be deleted`, open a
+ticket from **Support** in the console and we finish it. See
+[getting help](/getting-help).
 
 ## A bucket whose app was deleted
 

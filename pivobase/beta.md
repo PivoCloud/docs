@@ -14,15 +14,12 @@ Pivobase is in beta. We are still building it, and we want you to use it and tel
 
 ## Limits during the beta
 
-- **An account can have a limited number of backends.** The create dialog tells you the number when you reach it. If you need more, contact support and tell us what you are building.
+- **An account can have a limited number of backends.** The create dialog tells you the number when you reach it. If you need more, open a ticket from **Support** in the console and say what you are building. See [getting help](/getting-help).
 - **Places on each machine are limited.** When there is no room, the create dialog says `The beta is full on this machine, try again later.` Nothing is wrong with your account. Try again later.
 
 ## Sending feedback
 
-The backend pages carry a `Send feedback` line with two links:
-
-- The email link opens a message to our support address, with the subject `Pivobase beta feedback`.
-- The WhatsApp link opens a chat with us.
+The backend pages carry a `Send feedback` link. It opens the Support form in a new tab, with the backend already chosen on a backend's page. See [getting help](/getting-help).
 
 We read beta feedback every week.
 

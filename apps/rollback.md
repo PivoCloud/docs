@@ -89,7 +89,8 @@ variables. The console shows a sentence saying why:
 - A version that is no longer kept cannot be restored. Pick a version that is
   still listed, or deploy your code again.
 - If PivoCloud could not check or read the version right now, try again in a
-  minute. If it fails again, contact support with the reference shown.
+  minute. If it fails again, open a ticket from **Support** in the console with
+  the reference shown ([getting help](/getting-help)).
 - If the dialog says the version can no longer be restored, reload the page. The
   history has changed since you opened it and the button now sits on another row.
 - If another change is in progress, wait a moment and retry.

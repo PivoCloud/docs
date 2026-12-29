@@ -129,7 +129,8 @@ In rare cases the backend cannot answer right away, and the answer is `503` with
 - `backend_unavailable`: the backend failed to start a moment ago, and the
   platform waits before it tries again. Retry after the wait in `Retry-After`.
   The wait starts at 30 seconds and can grow to 5 minutes if the backend keeps
-  failing to start. If it does not clear, contact support.
+  failing to start. If it does not clear, open a ticket from
+  **Support** in the console ([getting help](/getting-help)).
 
 In all three cases, wait for the number of seconds in `Retry-After`, then send the same
 request again. Nothing was done by the first attempt, so retrying is safe.

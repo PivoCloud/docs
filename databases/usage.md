@@ -82,7 +82,7 @@ When your database has stayed near a limit for a long time, or has grown past it
 included storage, a message above the tabs says so. It is computed from the same
 readings these graphs draw. See
 [the near-limit message](/plans-and-limits#near-limit-hint). To move to a higher
-tier, write to us.
+tier, open a ticket from **Support** in the console. See [getting help](/getting-help).
 
 ## Connections
 

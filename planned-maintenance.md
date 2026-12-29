@@ -40,7 +40,8 @@ Nothing. You do not need to stop anything, change a setting or confirm anything.
 the item is under maintenance, try again once the move is over.
 
 If, after the window, your app does not reconnect to its database on its own, restart the app. If it still does not
-work, write to support with the name of the app or database, and we will look at it.
+work, open a ticket from **Support** in the console, choose the app or the database in
+the form, and we will look at it ([getting help](/getting-help)).
 
 ## If your database uses an old address
 

@@ -78,8 +78,8 @@ The [custom domains page](/apps/custom-domains) explains each record in detail.
 ## What happens on the date
 
 The old address stops answering on the date in our email. It can stop earlier: if you
-tell us you have moved off the old address and nothing has used it for two days, we
-remove it without waiting for the date.
+say in a ticket that you have moved off the old address and nothing has used it for two
+days, we remove it without waiting for the date.
 
 Until then, the old address of an app keeps working in two ways:
 
@@ -94,5 +94,5 @@ load. The new address keeps working and is not affected.
 
 If something used the old address in the last two days before the date, or we cannot
 tell whether it is used, we do not remove it. We keep it until it has been looked at. If
-you need more time, or we removed the address too early and you want it back, write to us
-through [getting help](/getting-help).
+you need more time, or we removed the address too early and you want it back, open a
+ticket from **Support** in the console ([getting help](/getting-help)).

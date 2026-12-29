@@ -171,7 +171,8 @@ log can show, and what each one means. The cases specific to this way of buildin
   now shows the last lines the analysis wrote before it stopped
   ([Why did my deploy fail](/apps/troubleshooting) shows where). Read them first, because they can point at your
   repository (for example a tool version in its configuration). If they do not,
-  redeploy, then write to support if it repeats and include those lines.
+  redeploy. If it repeats, open a ticket from **Support** in the console and put
+  those lines in it ([getting help](/getting-help)).
 - **Your app does not answer on the port PivoCloud probes, but listens on
   another one.** Set `Listen port` to the port your app uses, or make your app
   listen on the `PORT` variable. Then deploy again.

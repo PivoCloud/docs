@@ -8,7 +8,7 @@ These are the questions people ask most before they move an app or a database to
 
 ## Running in production {#production}
 
-PivoCloud runs in two datacenters in Algeria. We test restores regularly, and pivocloud.com shows the latest result when there is one. If your app’s main process stops, your app restarts by itself. You reach support from the console, or by phone, WhatsApp or email, and the pricing page shows how fast each plan gets a first reply.
+PivoCloud runs in two datacenters in Algeria. We test restores regularly, and pivocloud.com shows the latest result when there is one. If your app’s main process stops, your app restarts by itself. With an account, you open a ticket from **Support** in the console. Without one, or if you cannot sign in, you reach us by phone, WhatsApp or email. On the Studio app plan, you can also reach us on WhatsApp. The pricing page shows how fast each plan gets a first reply.
 
 Read about the [weekly restore drill](/databases/recovery#weekly-restore-drill), [what happens at a plan’s limits](/plans-and-limits), [how to get help](/getting-help) and the [pricing page](https://pivocloud.com/pricing).
 
@@ -20,7 +20,7 @@ Read how to [connect to your database](/databases/connect) and how [environment 
 
 ## Prices, invoices and trying before you pay {#prices-and-trial}
 
-The monthly price shown when you buy is what is taken from your balance each month, and nothing is added to it. If your company needs an invoice, write to us. A new account can claim free credit once its profile is approved, and the pricing page shows the amount. If you need longer to check that your whole stack runs, write to us.
+The monthly price shown when you buy is what is taken from your balance each month, and nothing is added to it. A new account can claim free credit once its profile is approved, and the pricing page shows the amount. If your company needs an invoice, or you need longer to check that your whole stack runs, open a ticket from **Support** in the console ([getting help](/getting-help)). Without an account, use the contact page.
 
 See the [pricing page](https://pivocloud.com/pricing), [credit and charges](/billing/credit-and-charges) and the [contact page](https://pivocloud.com/contact).
 

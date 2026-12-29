@@ -91,7 +91,7 @@ safe. Leave it off unless your Google library cannot set a nonce, as can happen 
 | `Unsupported provider: provider is not enabled` | Google is off, or the last save is not applied yet | Turn on `Enable Sign in with Google`, press `Save changes`, wait a few seconds |
 | `OAuth state has expired` | The user spent more than 5 minutes on Google's screens | Start the login again |
 | A page with `backend_waking` in it when your user presses Sign in with Google | Your backend had slept (15 minutes with no request) and was still waking when the sign-in link ran out of wait. Your user sees this page, not your app | Press Sign in with Google again a few seconds later. It works once the backend is awake. If your app is used after quiet periods, call your backend now and then so it stays awake, see [why a backend sleeps](/pivobase/sleep-and-wake) |
-| Google sign-in fails before Google's page opens, and your settings are right | Your backend could not reach Google | Try again in a minute. If it keeps failing, contact support |
+| Google sign-in fails before Google's page opens, and your settings are right | Your backend could not reach Google | Try again in a minute. If it keeps failing, open a ticket from **Support** in the console ([getting help](/getting-help)) |
 
 ## Coming from Lovable
 

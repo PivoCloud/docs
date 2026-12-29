@@ -65,7 +65,8 @@ are used the next time it wakes, and the page says so.
 
 If the page says the last changes could not be applied, your changes are saved and we
 retry them on our own. Sign-up and login may be unavailable until they apply. Press
-`Save changes` to try again now. If it keeps failing, contact support.
+`Save changes` to try again now. If it keeps failing, open a ticket from
+**Support** in the console. See [getting help](/getting-help).
 
 If you change a setting in two windows at once, the second save is refused and the page
 asks you to reload, so one window never overwrites the other without you seeing it.

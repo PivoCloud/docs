@@ -64,8 +64,8 @@ too. Reveal it from the console after the update finishes.
 ### If the regeneration does not finish
 
 If the page tells you it could not finish regenerating the keys, your old keys
-are still the ones in force, and you can try again. If it keeps failing, contact
-support.
+are still the ones in force, and you can try again. If it keeps failing, open a
+ticket from **Support** in the console. See [getting help](/getting-help).
 
 ## Row security on new tables
 

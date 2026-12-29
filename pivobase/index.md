@@ -73,8 +73,9 @@ backend a few minutes later.
 
 ### What does not work yet
 
-- **Deleting a backend is not in the console yet.** Contact support if you need
-  one removed.
+- **Deleting a backend is not in the console yet.** Open a ticket from
+  **Support** in the console if you need one removed. See
+  [getting help](/getting-help).
 
 ### Sleep and wake
 

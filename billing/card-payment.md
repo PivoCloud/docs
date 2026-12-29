@@ -51,7 +51,8 @@ you one of these things.
 - `Confirming your payment`: we do not have the answer yet. See the next
   section.
 - `We cannot find this payment`: the link does not match any card payment. If you
-  paid, check the `Wallet` page, or contact support.
+  paid, check the `Wallet` page, or open a ticket from **Support** in the console.
+  See [getting help](/getting-help).
 
 ### Your receipt
 
@@ -65,8 +66,8 @@ When the payment is accepted and you are signed in, the result page shows a
   the card network does not tell us which of the two you used. A
   `Payment reference` line appears only when our payment partner sends a
   reference of its own, which it does not today, so quote the order number when
-  you contact us about a payment. Our payment partner may also email you its own
-  receipt with its own reference; you do not need it to contact us
+  you open a ticket about a payment ([getting help](/getting-help)). Our payment partner may also email you its own
+  receipt with its own reference; you do not need it for a ticket
 - the amounts: the amount paid by card, any bonus on its own line (it says
   `Added by PivoCloud. Not charged to your card.`), and the credit added to your
   wallet
@@ -84,8 +85,8 @@ available, so keep the email or the PDF.
 The email usually arrives within a few minutes. If our mail is failing, we try
 again for up to about a day. There is no button to send it again. While the
 result page is still open, press `Download PDF` or `Print` to keep your copy.
-After you close it, contact support and give us the date, the time and the
-amount of the payment.
+After you close it, open a ticket from **Support** in the console and give the
+date, the time and the amount of the payment. See [getting help](/getting-help).
 
 If you are not signed in on that page, it does not show the receipt. It tells
 you the receipt was sent by email.
@@ -101,8 +102,9 @@ are confirmed in a few minutes. If it takes longer, your balance is still
 credited once, when the payment is confirmed. Do not pay a second time. If you
 do, you pay twice.
 
-If your balance has not changed after an hour, contact support and give us the
-date, the time and the amount of the payment.
+If your balance has not changed after an hour, open a ticket from
+**Support** in the console and give the date, the time and the amount of the
+payment. See [getting help](/getting-help).
 
 ### If card payment is unavailable right now
 

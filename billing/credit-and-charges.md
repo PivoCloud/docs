@@ -309,8 +309,9 @@ may change later.
 
 When you change an app's plan, the app takes the new plan's resources as they
 stand on the day you change it, and its price from your next billing cycle. A
-database cannot change tier from the console. Contact support and we move it to
-the higher tier. That means a new database on that tier, with a new connection
+database cannot change tier from the console. Open a ticket from
+**Support** in the console and we move it to the higher tier (see
+[getting help](/getting-help)). That means a new database on that tier, with a new connection
 string and that tier's price.
 
 ### If your credit runs out

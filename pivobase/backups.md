@@ -42,8 +42,8 @@ backup. You are not billed for this, it does not count as use, and the backend
 goes back to sleep on schedule.
 
 A new backend shows `No backups yet` for its first day. Its first backup appears
-within 24 hours. If the card says your backups are late, contact support and we
-will look into it.
+within 24 hours. If the card says your backups are late, open a ticket from **Support** in the console
+and we will look into it. See [getting help](/getting-help).
 
 ## What is in a backup
 
@@ -121,14 +121,16 @@ If you restore the download into a backend that has the default on for new table
 
 ## Ask us to restore
 
-If you would rather not do it yourself, email contact@pivocloud.com with the name
-of your backend and the date of the backup you want. The `Contact support` link on
-the `Backups` card opens an email with the backend name already in the subject. We
-restore the backup and tell you when it is done, within 1 working day.
+If you would rather not do it yourself, open a ticket from **Support** in the console.
+The `Contact support` link on the `Backups` card opens the Support form with the
+backend chosen and the request already written. Add the date of the backup you
+want. We restore the backup and tell you when it is done, within 1 working day.
+See [getting help](/getting-help).
 
 ## Deleting a backend
 
 Deleting a backend removes its backups from the `Backups` card, and you can no
 longer download them. The stored copies are deleted by us afterwards. If you want
 to keep your data, download a backup first. The console does not have a delete
-button yet, so a deletion today is done by contacting support.
+button yet, so to delete a backend today, open a ticket from
+**Support** in the console. See [getting help](/getting-help).

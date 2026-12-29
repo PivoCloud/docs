@@ -15,8 +15,10 @@ happened. It holds two sentences and a link:
   that failure.
 
 When the cause is on PivoCloud's side, or PivoCloud could not identify it, the
-panel also shows a line that begins `Reference:`. That is a short code you give
-to PivoCloud support, and it is explained under
+panel also shows a line that begins `Reference:`. Keep that short code. If the
+panel says "contact PivoCloud support", or this page says to open a ticket, open
+one from **Support** in the console and put the code in it
+([getting help](/getting-help)). The code is explained under
 `PivoCloud has no recorded cause`. A cause you can fix yourself, such as a
 missing Dockerfile or a repository PivoCloud cannot read, carries no reference,
 because support has nothing to add to what the panel already tells you.
@@ -426,14 +428,14 @@ Read the last line of the build logs. Add a Dockerfile, or a start command in a 
 ```
 
 Two more sentences are on PivoCloud's side, not yours, and your code does not need
-to change. Redeploy once. If the same sentence comes back, contact PivoCloud
-support:
+to change. Redeploy once. If the same sentence comes back, open a ticket from
+**Support** in the console ([getting help](/getting-help)):
 
 ```text
 PivoCloud could not analyse your repository because of a temporary problem on its side. Redeploy to try again. If the same message comes back, contact PivoCloud support.
 ```
 
-For this sentence, the build log lines under "The repository analysis printed this before it stopped:" say what stopped the analysis. Read them before you redeploy, and include them if you write to support.
+For this sentence, the build log lines under "The repository analysis printed this before it stopped:" say what stopped the analysis. Read them before you redeploy, and put them in the ticket if you open one.
 
 ```text
 PivoCloud cannot build an app without a Dockerfile on this machine right now. This is on PivoCloud's side. Redeploy to try again. If the same message comes back, contact PivoCloud support.
@@ -615,8 +617,9 @@ was running before the deploy is still running, with the settings it had.
 **What to do:** wait a few minutes and deploy again. A stopped database does not
 cause this message: it has its own, under
 [the database attached to the app is not running](#database_unavailable). If the deploy keeps failing
-after that, contact PivoCloud support and give them the reference shown with the
-message.
+after that, open a ticket from
+**Support** in the console with the reference shown with the
+message ([getting help](/getting-help)).
 
 ### The server is busy right now {#no_room}
 
@@ -643,8 +646,8 @@ the version that was serving is still serving.
 
 This can follow a deploy, a change to your variables, a restart or a return to an
 earlier version. **What to do:** wait a few minutes and try the same action again.
-If it keeps failing, contact PivoCloud support and give them the reference shown
-with the message.
+If it keeps failing, open a ticket from **Support** in the console with the reference
+shown with the message ([getting help](/getting-help)).
 
 ### If you see a line about APP_KEY in the deploy log of a Laravel app
 
@@ -955,7 +958,7 @@ Your variables are saved, but the platform could not read them back to apply the
 Nothing about your app changed. Try again. If it fails again, contact PivoCloud support and give them the reference shown with this message.
 ```
 
-Nothing about your app changed. The cause is on PivoCloud's side. Try again, and if it fails again, give support the reference.
+Nothing about your app changed. The cause is on PivoCloud's side. Try again, and if it fails again, open a ticket from **Support** in the console with the reference ([getting help](/getting-help)).
 
 **PivoCloud could not read which port your running app uses.**
 
@@ -967,7 +970,7 @@ Your variables are saved, but the platform could not read which port your runnin
 Nothing about your app changed. Try again. If it fails again, contact PivoCloud support and give them the reference shown with this message.
 ```
 
-Nothing about your app changed. The cause is on PivoCloud's side. Try again, and if it fails again, give support the reference.
+Nothing about your app changed. The cause is on PivoCloud's side. Try again, and if it fails again, open a ticket with the reference.
 
 **PivoCloud could not resolve the app's address.**
 
@@ -979,7 +982,7 @@ Your variables are saved, but the platform could not resolve this app's address.
 Nothing about your app needs to change. Contact PivoCloud support and give them the reference shown with this message.
 ```
 
-This is a problem on PivoCloud's side and it repeats on every attempt, so saving again will not help. Give support the reference.
+This is a problem on PivoCloud's side and it repeats on every attempt, so saving again will not help. Open a ticket with the reference.
 
 **PivoCloud could not run the apply step.**
 
@@ -991,7 +994,7 @@ Your variables are saved, but the platform could not run the apply step.
 This is a platform configuration problem, not a problem with your variables. Contact PivoCloud support and give them the reference shown with this message.
 ```
 
-This is a platform configuration problem, not a problem with your variables. Give support the reference.
+This is a platform configuration problem, not a problem with your variables. Open a ticket with the reference.
 
 **Traffic did not switch over to the new container.**
 
@@ -1003,7 +1006,7 @@ Your variables are saved, but traffic did not switch over to the new container.
 Your app is still reachable on its previous container. Try again. If it fails again, contact PivoCloud support and give them the reference shown with this message.
 ```
 
-Your app is still reachable on its previous container, with its previous variables. Save again, and if it fails again, give support the reference.
+Your app is still reachable on its previous container, with its previous variables. Save again, and if it fails again, open a ticket with the reference.
 
 **Your app did not start listening in time.**
 
@@ -1039,7 +1042,7 @@ Your variables are saved, but the apply did not complete.
 Contact PivoCloud support and give them the reference shown with this message.
 ```
 
-Give support the reference. It lets them find what happened without asking you to describe it.
+Open a ticket with the reference. It lets PivoCloud support find what happened without asking you to describe it.
 
 #### When undoing a change fails
 
@@ -1111,7 +1114,7 @@ PivoCloud could not finish deleting this app.
 Contact PivoCloud support and give them the reference shown with this message.
 ```
 
-The deletion started and did not finish. Give support the reference so they can finish it.
+The deletion started and did not finish. Open a ticket with the reference so that PivoCloud support can finish it.
 
 **Setting up custom domains.**
 
@@ -1123,7 +1126,8 @@ PivoCloud could not finish setting up this app's custom domains.
 Open the app's Domains tab to check them, then try again. If it fails again, contact PivoCloud support and give them the reference shown with this message.
 ```
 
-Open the `Domains` tab to check your domains, then try again. If it fails again, give support the reference.
+Open the `Domains` tab to check your domains, then try again. If it fails again, open a ticket from **Support** in the console with the reference
+([getting help](/getting-help)).
 
 **Moving the app to a new address.**
 
@@ -1135,7 +1139,7 @@ PivoCloud could not move this app to its new address.
 Try the change again. If it fails again, contact PivoCloud support and give them the reference shown with this message.
 ```
 
-Try the change again, and if it fails again, give support the reference.
+Try the change again, and if it fails again, open a ticket with the reference.
 
 **Starting the app again.**
 
@@ -1147,7 +1151,7 @@ PivoCloud could not start this app again with its current settings.
 Try again. If it fails again, contact PivoCloud support and give them the reference shown with this message.
 ```
 
-Check the app's state in the console and try again. If it fails again, give support the reference.
+Check the app's state in the console and try again. If it fails again, open a ticket with the reference.
 
 **Stopping the app.**
 
@@ -1159,7 +1163,7 @@ PivoCloud could not stop this app.
 Try Stop again. If it fails again, contact PivoCloud support and give them the reference shown with this message.
 ```
 
-Try `Stop` again, and if it fails again, give support the reference.
+Try `Stop` again, and if it fails again, open a ticket with the reference.
 
 #### After you go back to an earlier version
 
@@ -1173,7 +1177,8 @@ PivoCloud could not return this app to that version.
 Try again. If it fails again, contact PivoCloud support and give them the reference shown with this message.
 ```
 
-Try the version again, and if it fails again, give support the reference.
+Try the version again, and if it fails again, open a ticket from **Support** in the console with the reference
+([getting help](/getting-help)).
 
 **The earlier version is no longer kept.**
 
@@ -1197,7 +1202,7 @@ This version could not be verified, so your app was left as it was.
 Try again. If it happens again, contact PivoCloud support and give them the reference shown with this message.
 ```
 
-Your app is unchanged. Try again, and if it happens again, give support the reference.
+Your app is unchanged. Try again, and if it happens again, open a ticket with the reference.
 
 **PivoCloud could not read the app's version right now.**
 
@@ -1209,7 +1214,7 @@ PivoCloud could not read this app's version right now.
 Your app was left as it was. Try again in a minute. If it fails again, contact PivoCloud support and give them the reference shown with this message.
 ```
 
-This says nothing about your code, so you do not need to deploy again. It can also appear after you save variables or start the app again. Wait a minute and try once more, and if it fails again, give support the reference.
+This says nothing about your code, so you do not need to deploy again. It can also appear after you save variables or start the app again. Wait a minute and try once more, and if it fails again, open a ticket with the reference.
 
 **The app has no version to start from.**
 
@@ -1278,7 +1283,8 @@ This action on your app did not complete because of a problem on PivoCloud's sid
 Nothing about your app needs to change. Contact PivoCloud support and give them the reference shown with this message.
 ```
 
-Do not try again: the cause is on PivoCloud's side and a retry will fail the same way. Give support the reference.
+Do not try again: the cause is on PivoCloud's side and a retry will fail the same way. Open a ticket from **Support** in the console with the reference
+([getting help](/getting-help)).
 
 **A reason PivoCloud could not identify.**
 
@@ -1290,7 +1296,7 @@ This action on your app did not complete for a reason PivoCloud could not identi
 Contact PivoCloud support and give them the reference shown with this message.
 ```
 
-Give support the reference.
+Open a ticket with the reference.
 
 **A platform update interrupted the action twice.**
 
@@ -1302,7 +1308,7 @@ A platform update interrupted this action on your app twice, so it was stopped, 
 Nothing about your app needs to change. If the console still offers this action, do it again. If it fails again, contact PivoCloud support and give them the reference shown with this message.
 ```
 
-PivoCloud updates itself from time to time and restarts an interrupted action once on its own. When the update interrupts it a second time, the action is stopped. Your app did not cause this. Do the action again if the console still offers it, and if it fails again, give support the reference.
+PivoCloud updates itself from time to time and restarts an interrupted action once on its own. When the update interrupts it a second time, the action is stopped. Your app did not cause this. Do the action again if the console still offers it, and if it fails again, open a ticket with the reference.
 
 **A platform recovery interrupted the action.**
 
@@ -1314,7 +1320,7 @@ A platform recovery interrupted this action on your app, and your app did not ca
 Check your app's current state in the console. If the console still offers this action, do it again. If it fails again, contact PivoCloud support and give them the reference shown with this message.
 ```
 
-Sometimes PivoCloud has to recover its own systems. An action that was in progress at that moment is set aside, and the message cannot say how far it got. Look at your app in the console to see where it stands, do the action again if the console still offers it, and if it fails again, give support the reference.
+Sometimes PivoCloud has to recover its own systems. An action that was in progress at that moment is set aside, and the message cannot say how far it got. Look at your app in the console to see where it stands, do the action again if the console still offers it, and if it fails again, open a ticket with the reference.
 
 **PivoCloud lost track of the action.**
 
@@ -1326,7 +1332,7 @@ PivoCloud lost track of this action on your app and ended it, and your app did n
 Check your app's current state in the console. If the console still offers this action, do it again. If it fails again, contact PivoCloud support and give them the reference shown with this message.
 ```
 
-PivoCloud waits a set time for an action to report back. When nothing arrives in that time, it ends the action so your app is no longer blocked and you can act on it again. It cannot say how far the action got before it went quiet, so look at your app in the console first, do the action again if the console still offers it, and if it fails again, give support the reference.
+PivoCloud waits a set time for an action to report back. When nothing arrives in that time, it ends the action so your app is no longer blocked and you can act on it again. It cannot say how far the action got before it went quiet, so look at your app in the console first, do the action again if the console still offers it, and if it fails again, open a ticket with the reference.
 
 ## When your app is running but its address is not ready {#public_address}
 
@@ -1380,8 +1386,9 @@ your address, so it could neither update the connection nor remove the old one. 
 both cases, deploy your app again, and the deploy puts the connection right.
 
 **The reference** that starts with `a-` is shown with the red message only. It
-identifies your app for PivoCloud support, so give it to them when you write. It
-is not shown with the yellow message, because the yellow message needs no support.
+identifies your app. If the red message is still there after 10 minutes, open a
+ticket from **Support** in the console and put the reference in it
+([getting help](/getting-help)). The reference is not shown with the yellow message, because the yellow message needs no ticket.
 
 ## What your AI agent can tell you about an app
 
@@ -1548,7 +1555,8 @@ PivoCloud recorded, and never the detail of the problem.
 
 **What to do:** it depends on the status PivoCloud recorded. For the red status,
 PivoCloud retries the address automatically. If it is still not working after 10
-minutes, contact PivoCloud support. For the yellow status, no action is needed,
+minutes, open a ticket from **Support** in the console
+([getting help](/getting-help)). For the yellow status, no action is needed,
 and the answer says the address is still being set up. PivoCloud does not clear
 the yellow status by itself: if you want it to show the current state, deploy your
 app again, because the next successful deploy replaces it. What the address panel
@@ -1662,8 +1670,15 @@ support can find it without asking you to describe it. A cause you can fix
 yourself, such as a missing Dockerfile, has no reference. A deploy that a
 platform update interrupted twice carries one.
 
-When you contact PivoCloud support, send three things: the reference, the name of
-your app, and roughly when the failure happened. You do not need to copy
+A push refused for lack of credit also shows a reference. It needs no ticket:
+read [a push that was not deployed for lack of credit](#a-push-that-was-not-deployed-for-lack-of-credit).
+
+When you open a ticket from **Support** in the console
+([getting help](/getting-help)), put three things in it: the reference,
+the name of your app, and roughly when the failure happened. In the red message,
+the words "contact PivoCloud support" are a link that writes the reference in the
+form for you. In the deploy log they are plain text. If you open the form from the menu, type the
+reference yourself. You do not need to copy
 anything from the build log. The reference gives nobody access to your app. It
 only tells support which deploy to look at.
 
@@ -1682,8 +1697,8 @@ This deploy failed for a reason PivoCloud could not identify.
 Redeploy to try again. If it fails again, contact PivoCloud support and give them the reference shown with this message.
 ```
 
-Redeploy once. If the same message comes back, contact PivoCloud support with the
-reference.
+Redeploy once. If the same message comes back, open a ticket from **Support** in the console with the reference
+([getting help](/getting-help)).
 
 **A problem on PivoCloud's side that repeats on every attempt.** PivoCloud did
 not give the deploy something it needed, such as a public address. Redeploying
@@ -1697,8 +1712,7 @@ The latest deploy failed because of a problem on PivoCloud's side, and nothing i
 Nothing in your code needs to change, and this cause repeats on every attempt. Contact PivoCloud support and give them the reference shown with this message.
 ```
 
-Nothing in your code needs to change. Contact PivoCloud support with the
-reference.
+Nothing in your code needs to change. Open a ticket with the reference.
 
 **A problem on PivoCloud's side that may pass.** PivoCloud's own build step
 could not start the build, or could not send your code to it, before your code
@@ -1757,7 +1771,7 @@ docker build failed: failed to start docker build: PivoCloud could not set up th
 ```
 
 **What to do:** redeploy once. If any of these messages comes back on the second
-try, contact PivoCloud support and give them the reference shown with the panel.
+try, open a ticket with the reference shown with the panel.
 
 **A deploy that a platform recovery interrupted.** Sometimes PivoCloud has to
 recover its own systems. A deploy that was in progress at that moment is set
@@ -1772,8 +1786,8 @@ Check your app's current state in the console, then deploy again. If it fails ag
 ```
 
 Look at the app in the console to see which version is running. If it is not the
-one you expect, deploy again. If that fails too, contact PivoCloud support with
-the reference.
+one you expect, deploy again. If that fails too, open a ticket with the
+reference.
 
 **A deploy that PivoCloud lost track of.** PivoCloud waits a set time for a
 deploy to report back. When nothing arrives in that time, it ends the deploy so
@@ -1788,8 +1802,8 @@ Check your app's current state in the console, then deploy again. If it fails ag
 ```
 
 Look at the app in the console to see which version is running. If it is not the
-one you expect, deploy again. If that fails too, contact PivoCloud support with
-the reference.
+one you expect, deploy again. If that fails too, open a ticket with the
+reference.
 
 **A deploy whose details PivoCloud hid.** PivoCloud blanks your app's values (for
 example the values of your environment variables) out of everything it shows you
@@ -1850,8 +1864,8 @@ A platform update interrupted this deploy twice, so it was stopped. Your code di
 
 **Your code did not cause this, and there is nothing to fix in it.** Do not
 change your Dockerfile or your settings because of this message. Press
-`Redeploy` and the deploy starts fresh. If it fails again, contact PivoCloud
-support and give them the reference.
+`Redeploy` and the deploy starts fresh. If it fails again, open a ticket from
+**Support** in the console with the reference ([getting help](/getting-help)).
 
 What this does to your credit is in the next section.
 

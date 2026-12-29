@@ -1,7 +1,7 @@
 ---
 title: How much memory and processor is my app using?
 description: "The Usage tab of your app shows its memory and processor use against its plan for the last hour, 24 hours or 7 days, when it was slowed down or stopped, and what happened to it: restarts, redeploys, crashes, running out of memory, plan changes."
-last_verified: 2026-11-18
+last_verified: 2026-12-28
 ---
 
 ## How much memory and processor is my app using?
@@ -187,7 +187,7 @@ An app that has figures, but none in the period you chose, shows
 If the tab cannot load, it says:
 
 ```log
-Usage could not be loaded. Try again, and write to us if it keeps failing.
+Usage could not be loaded. Try again, and contact support if it keeps failing.
 ```
 
 and offers a `Try again` button. If the tab says:
