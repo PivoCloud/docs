@@ -131,6 +131,8 @@ See [getting help](/getting-help).
 
 Deleting a backend removes its backups from the `Backups` card, and you can no
 longer download them. The stored copies are deleted by us afterwards. If you want
-to keep your data, download a backup first. The console does not have a delete
+to keep your data, download a backup first. Deleting a backend also closes its
+console and deletes the queries saved in it, so copy the ones you want to keep
+first. The console does not have a delete
 button yet, so to delete a backend today, open a ticket from
 **Support** in the console. See [getting help](/getting-help).

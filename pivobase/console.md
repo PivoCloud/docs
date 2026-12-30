@@ -90,6 +90,9 @@ A console also closes while your backend regenerates its keys, restores a backup
 upgrades. Its tab then shows `Open your console from PivoCloud`. When the page of
 your backend shows the backend as active, press `Open console` on that page again.
 
+A console also closes when your backend is deleted, and the queries saved in it
+are deleted with it. Copy the ones you want to keep first.
+
 ## If something does not open
 
 | What you see | What to do |
