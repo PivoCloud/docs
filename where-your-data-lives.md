@@ -1,7 +1,7 @@
 ---
 title: Where your data lives
 description: "What PivoCloud holds in Algeria, which services are outside Algeria or run by a company outside it, what each receives, and where to read the official text of Law 18-07."
-last_verified: 2026-12-06
+last_verified: 2026-12-30
 ---
 
 ## Where your data lives
@@ -34,6 +34,8 @@ These services are outside Algeria or are run by a company outside Algeria. Each
 - **An AI agent you choose to connect**: Whatever you let the agent read.
 
 Card payment: you type your card details on our payment partner’s page, never on ours.
+
+If you send a card payment receipt to another email address, the provider that sends our emails receives that address too, with the receipt. We do not store the address in our customer records.
 
 ## The law
 

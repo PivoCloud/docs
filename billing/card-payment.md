@@ -1,7 +1,7 @@
 ---
 title: How do I pay by card?
 description: "How to add credit to your PivoCloud balance with a CIB or Edahabia card: the steps in the Top Up window, what you see when you come back from the payment page, what to do when the result says still confirming, how to cancel a card payment you did not finish, what to do when card payment is unavailable, and whether PivoCloud adds a fee."
-last_verified: 2026-11-05
+last_verified: 2026-12-30
 ---
 
 ## How do I pay by card?
@@ -23,9 +23,9 @@ explained in [what does it cost, and when am I charged](/billing/credit-and-char
    shown next to the card option.
 3. Under `How do you want to pay?`, choose `Pay by card (CIB / Edahabia)`.
 4. Press `Continue`.
-5. Accept the card payment conditions with the tick option. Read them first with
-   the link beside it: money paid by card becomes credit in your balance and is
-   never paid back to the card.
+5. Accept the terms of service and the card payment conditions with the tick
+   option. Read them first with the links beside it: money paid by card becomes
+   credit in your balance and is never paid back to the card.
 6. Complete the robot check.
 7. Press `Pay by card`. The secure page of our payment partner opens.
 8. Enter your card details on that page. It accepts a CIB card, and it may also
@@ -62,11 +62,14 @@ When the payment is accepted and you are signed in, the result page shows a
 - who issued it: PivoCloud's company name, address and tax identifiers
 - who it was received from: your name and the email address of your account
 - the payment: the order number, the date and time the payment was confirmed in
-  Algiers time, and the card line, which reads `CIB or Edahabia` today because
-  the card network does not tell us which of the two you used. A
-  `Payment reference` line appears only when our payment partner sends a
-  reference of its own, which it does not today, so quote the order number when
-  you open a ticket about a payment ([getting help](/getting-help)). Our payment partner may also email you its own
+  Algiers time, and one line about the card. Depending on which payment partner
+  took the payment, the receipt shows either a card line that reads
+  `CIB or Edahabia`, or a payment method line that reads `CIB/EDAHABIA card`.
+  Some receipts also have a `Payment order ID` line, right after our order
+  number: it is the partner's own number for the payment. Some receipts show a
+  `Payment reference` line and others do not, and both are normal. Quote our
+  order number when you open a ticket about a payment
+  ([getting help](/getting-help)). Our payment partner may also email you its own
   receipt with its own reference; you do not need it for a ticket
 - the amounts: the amount paid by card, any bonus on its own line (it says
   `Added by PivoCloud. Not charged to your card.`), and the credit added to your
@@ -75,18 +78,28 @@ When the payment is accepted and you are signed in, the result page shows a
 It ends with `This receipt is not an invoice.` Press `Print` to print the
 receipt alone, or `Download PDF` to save the same receipt as a file.
 
-We also send the receipt once by email, with the PDF attached, to the email
-address of the account that paid. Payments made before receipts were introduced
+You can also send the receipt to another email address, for example to your
+accountant. On the result page, type the address under
+`Send this receipt to another email address` and press `Send`. The email has the
+PDF attached, and it tells the recipient that you asked for it, usually with your
+name and your account email. Each payment allows three tries. One press of `Send`
+makes one attempt, and we do not repeat it. When our mail system could not be
+reached, the try is not used up.
+
+We also send the receipt automatically by email, once, with the PDF attached, to
+the email address of the account that paid. Payments made before receipts were introduced
 have no receipt email. Reopening a receipt from your billing history is not
 available, so keep the email or the PDF.
 
 #### If the receipt email does not arrive
 
 The email usually arrives within a few minutes. If our mail is failing, we try
-again for up to about a day. There is no button to send it again. While the
-result page is still open, press `Download PDF` or `Print` to keep your copy.
-After you close it, open a ticket from **Support** in the console and give the
-date, the time and the amount of the payment. See [getting help](/getting-help).
+again for up to about a day. While the result page is still open, press
+`Download PDF` or `Print` to keep your copy. You can also press `Send`, to your
+own address too. If it says it could not send, do not keep pressing: some failed
+tries still count. After you close the page, open a ticket from **Support** in
+the console and give the date, the time and the amount of the payment. See
+[getting help](/getting-help).
 
 If you are not signed in on that page, it does not show the receipt. It tells
 you the receipt was sent by email.
