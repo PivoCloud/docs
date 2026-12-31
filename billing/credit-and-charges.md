@@ -17,7 +17,8 @@ nothing else to set up and no card kept on file anywhere.
 
 `Wallet` in the sidebar is where that balance lives. The page header reads
 `Wallet` with the balance beside it, and the same page carries the `Top Up`
-button and the history of every top-up you have asked for.
+button and the history of your transfer top-ups. Card payments are listed on the
+`Billing` page.
 
 A new account starts at zero. When PivoCloud is offering a starting credit, you
 claim it once, and [how do I start using PivoCloud](/index) covers claiming it.
@@ -77,9 +78,9 @@ means it was not accepted, and the reason appears under the row. An email
 reaches you when the request is decided, either way, so you do not have to sit
 on the page waiting.
 
-If a promotion is running, the approval email and your top-up history show the
-extra credit as a separate bonus line. Nothing announces one in advance, so
-treat it as a surprise rather than as something to count on.
+If a promotion is running, a banner in the console tells you the bonus and, if there
+is one, the smallest top-up that earns it. The approval email and your top-up history
+show the extra credit as a separate bonus line.
 
 The amount credited can differ from the amount you asked for. This happens when
 the transfer that arrived is not the amount you requested. In that case the
@@ -196,8 +197,8 @@ wallet:
 - **It ends on its expiry date.** Credit that is not used by then is gone. The
   billing page shows how much you have left and when it ends.
 
-A charge that was paid with credit shows `Paid by credit` in your billing history,
-and the row says that no wallet money moved. The balance at the top of the page
+A charge that was paid fully with credit shows `Paid by credit` in your billing
+history, and its amount is `0 DA`, because no wallet money moved. The balance at the top of the page
 is your wallet only: Pivobase credit is shown in its own card, between the balance
 and the history.
 

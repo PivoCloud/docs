@@ -1271,7 +1271,7 @@ queued deploy start.
 
 #### When the cause is on PivoCloud's side
 
-These four apply to any of the actions above.
+These five apply to any of the actions above.
 
 **A problem on PivoCloud's side that repeats.**
 
@@ -1684,7 +1684,7 @@ only tells support which deploy to look at.
 
 #### What the red panel says for a deploy that lands here
 
-Four panels share this entry. Read the first sentence to find yours.
+Five panels share this entry. Read the first sentence to find yours.
 
 **A reason PivoCloud could not identify.** The deploy failed with text that
 PivoCloud does not recognise, so it does not guess a cause:
@@ -1871,7 +1871,7 @@ What this does to your credit is in the next section.
 
 ## When Redeploy or the other buttons refuse
 
-Pressing `Redeploy` can come back eight different ways. **This is the list for
+Pressing `Redeploy` can come back ten different ways. **This is the list for
 that one button.** The other buttons on the app page have their own answers, and
 this is not every response the platform can give you.
 
@@ -1884,6 +1884,8 @@ this is not every response the platform can give you.
 | `App is already deploying` | A deploy for this app is already running. | Yes, but you will not see it. |
 | `A deployment is in progress for this app, retry in a moment` | Another change to this app is in flight. Wait a few seconds and press again. | Yes. |
 | `Your wallet balance is too low` | Your wallet does not cover the charge for the action you pressed. The sentence beside the title tells you to top up, then try again. Nothing was charged. See [when an action is refused for credit](/billing/credit-and-charges#when-an-action-is-refused-for-credit). | Yes, as a notice with the missing amount and a Top up button. |
+| `Your app was not changed because the database ... attached to it is not running.` | The database attached to the app is not running. See [the database attached to the app is not running](#database_unavailable). | Yes. |
+| `This app is under maintenance. Try again in a few minutes.` | PivoCloud is moving your app to another machine. Wait a few minutes and press again. | Yes. |
 | `Failed to trigger deployment` | The catch-all. It no longer stands in for an empty wallet. Read the section below before you assume it is a fault. | Yes. |
 
 **The already-deploying answer is swallowed, so pressing `Redeploy` during a

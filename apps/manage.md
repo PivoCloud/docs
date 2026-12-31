@@ -240,9 +240,9 @@ of the app reads "Maintenance in progress". This is what to expect.
   Roll back, Restart, Start, Stop, change plan, change the address, change the
   repository settings (branch and access token), change or undo environment
   variables, attach or detach a database, add or remove a custom domain, and
-  Delete. Each one answers with this sentence: "This app is under maintenance. Try
-  again in a few minutes." Nothing is wrong with your app. The page refreshes by
-  itself, and the status goes back to what it really is when the move ends. You do
+  Delete. Each one tells you the app is in maintenance and asks you to try later:
+  [when Redeploy or the other buttons refuse](/apps/troubleshooting#when-redeploy-or-the-other-buttons-refuse).
+  Nothing is wrong with your app. The page refreshes by itself, and the status goes back to what it really is when the move ends. You do
   not need to do anything.
 - **The app keeps its state.** A running app stays running, a stopped app stays
   stopped and a suspended app stays suspended.
