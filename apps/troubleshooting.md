@@ -1429,6 +1429,11 @@ explains everything else: it is not running, whatever its last deploy did.
 first, then apps, oldest first, as far as the balance goes. You do not need to
 redeploy.
 
+`Redeploy` works too once your wallet covers the app's price, and you can use it
+to bring this app back ahead of the others. It takes the monthly price and gives
+the app 30 days from that day. The month is paid once, by your top-up or by your
+`Redeploy`, whichever comes first.
+
 ### The app was stopped from the console {#app_stopped}
 
 Someone stopped this app from the console, so it is not running. A stopped app
@@ -1444,11 +1449,11 @@ This app was set not to renew, and its paid period ended, so PivoCloud stopped
 it. The answer gives the time the period ended. Your settings, variables and
 plan are kept.
 
-**What to do:** open the app's `Billing` tab in the console and turn the
-`Auto-renewal` switch back on, and make sure your wallet can pay for the plan.
-Then press `Redeploy`. Redeploying with the switch still off does not help: the
-app runs again for a short time and then expires again, because it is still set
-not to renew.
+**What to do:** make sure your wallet can pay for the app, then press
+`Redeploy` in the console. It takes the monthly price and gives the app 30 days
+from that day. `Redeploy` does not change the `Auto-renewal` switch: with the
+switch off, the app expires again after those 30 days. To keep it running, turn
+`Auto-renewal` back on in the app's `Billing` tab.
 
 ### A deploy is still running {#deploy_in_progress}
 
@@ -1572,8 +1577,9 @@ to fix first.
 
 **What you see.** It depends on where you were when you asked.
 
-- **Saving environment variables** while the database is not running: the yellow
-  message above the editor says nothing was saved. It names the database:
+- **Saving environment variables that would apply right away**, on a running app
+  for example, while the database is not running: the yellow message above the
+  editor says nothing was saved. It names the database:
 
 ```text
 Nothing was saved because the database shop-db attached to this app is not running: open the database in the console to see why, or detach it from the app, then try again.
@@ -1583,8 +1589,8 @@ Nothing was saved because the database shop-db attached to this app is not runni
 Nothing was saved because the database attached to this app is not running: open the database in the console to see why, or detach it from the app, then try again.
 ```
 
-- **Saving environment variables** while the database is still starting: the same
-  place, and it asks you to wait a minute:
+- **The same save** while the database is still starting: the same place, and it
+  asks you to wait a minute:
 
 ```text
 Nothing was saved because the database shop-db attached to this app is still starting: wait a minute, then try again.
@@ -1883,7 +1889,7 @@ this is not every response the platform can give you.
 | `App not found` | The app is gone, usually deleted in another tab. Reload the page. | Yes. |
 | `App is already deploying` | A deploy for this app is already running. | Yes, but you will not see it. |
 | `A deployment is in progress for this app, retry in a moment` | Another change to this app is in flight. Wait a few seconds and press again. | Yes. |
-| `Your wallet balance is too low` | Your wallet does not cover the charge for the action you pressed. The sentence beside the title tells you to top up, then try again. Nothing was charged. See [when an action is refused for credit](/billing/credit-and-charges#when-an-action-is-refused-for-credit). | Yes, as a notice with the missing amount and a Top up button. |
+| `Your wallet balance is too low` | Your wallet does not cover the charge for the action you pressed. The sentence beside the title tells you to top up, then try again. On a suspended app it says the app comes back by itself after the top-up. Nothing was charged. See [when an action is refused for credit](/billing/credit-and-charges#when-an-action-is-refused-for-credit). | Yes, as a notice with the missing amount and a Top up button. |
 | `Your app was not changed because the database ... attached to it is not running.` | The database attached to the app is not running. See [the database attached to the app is not running](#database_unavailable). | Yes. |
 | `This app is under maintenance. Try again in a few minutes.` | PivoCloud is moving your app to another machine. Wait a few minutes and press again. | Yes. |
 | `Failed to trigger deployment` | The catch-all. It no longer stands in for an empty wallet. Read the section below before you assume it is a fault. | Yes. |

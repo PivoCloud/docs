@@ -50,7 +50,9 @@ Names the agent does not send are never touched.
   `request body exceeds 1048576 bytes`. Nothing was changed and nothing counted toward
   any limit. The agent should send the change in smaller calls.
 - **A stopped app keeps the change for its next start, and an app that was never
-  deployed keeps it for its first deploy.** An env change never starts an app.
+  deployed keeps it for its first deploy.** A `Failed` app that has a price and no
+  paid period left keeps it for its next deploy. On none of these does an env
+  change start the app. On a suspended or expired app the change is refused.
 - **You see each change and you can undo it.** The agent cannot undo anything, and has no
   way to. Only you can, in the console. See
   [How do I set environment variables?](/apps/environment-variables).
@@ -88,6 +90,9 @@ On an app that was never deployed it answers
 
 On a stopped app it answers
 `Change saved. Set: <names>. Env vars are now at version <n>. This app is stopped, so it uses them when it is started again.`
+
+On a `Failed` app that has a price and no paid period left it answers
+`Change saved. Set: <names>. Env vars are now at version <n>. This app is not running, so it uses them at its next deploy.`
 
 A call that only asks to remove names that were not set answers
 `Nothing changed. Not set, so not removed: <names>. Env vars stay at version <n>.`

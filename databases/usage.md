@@ -126,7 +126,7 @@ the line, never drawn as zero. When you hover over a gap, the panel says:
 No figures recorded at this time.
 ```
 
-An app that uses a stopped database cannot deploy, restart or save its variables until the database runs again. What the app shows, and how to detach the database from it, is under [when the attached database is stopped or deleted](/apps/environment-variables#when-the-attached-database-is-stopped-or-deleted).
+An app that uses a stopped database cannot deploy or restart until the database runs again, and a running app cannot save its variables. What the app shows, and how to detach the database from it, is under [when the attached database is stopped or deleted](/apps/environment-variables#when-the-attached-database-is-stopped-or-deleted).
 
 ## Now and refresh
 

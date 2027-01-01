@@ -173,8 +173,18 @@ only stores the variables.** The console shows
 with them already in place. `Apply now` after attaching or detaching a
 database behaves the same way before the first deploy.
 
-Once your app has deployed, saving replaces the running container. It does
-not build a new image, and knowing that changes what you wait for.
+**On an app that is stopped, suspended or expired, a change is saved and starts
+nothing.** The same goes for a `Failed` app that has a price and no paid period
+left. The console shows
+`Saved. Your app is not running, so this change applies when it next starts or is deployed.`
+You read it after a save, an undo, attaching or detaching a database, and
+`Apply now`. On a suspended or expired app that waits for a payment, the console
+also says what `Redeploy` takes from your wallet, or, when your balance is too
+low, how much is missing. See
+[when you are charged](/billing/credit-and-charges#when-you-are-charged).
+
+On a running app, saving replaces the running container. It does not build a new
+image, and knowing that changes what you wait for.
 
 PivoCloud starts a second container from the existing image, hands it your new
 variables, waits for it to answer a health check, moves traffic across, and only
@@ -183,9 +193,14 @@ serving and your app never goes down. The swap takes seconds rather than the
 minutes an image build takes, so if you were watching for a build log, there
 will not be one.
 
-If your app showed `Failed` because its last deploy did not start, a save that
-brings the new container up and healthy shows the app as `Running` again, with
-its public address.
+If your app showed `Failed` because its last deploy did not start, and it is
+inside a paid period or costs nothing, a save that brings the new container up
+and healthy shows the app as `Running` again, with its public address.
+
+On a running app, attaching or detaching a database does not replace the
+container right away. A box reads
+`Staged: applies on the next deploy or push. Or apply it now.`, with an
+`Apply now` button.
 
 **A save that changes nothing does nothing.** If your text matches what is
 already stored, the button reads `No changes to save` and no container is
@@ -194,7 +209,10 @@ touched. Reopening the panel and saving again is safe.
 Two messages can come back instead of a save:
 
 - `A deployment is in progress. Try again in a moment.` Another change to this
-  app is still being applied. Wait a few seconds and save again.
+  app is still being applied. Wait a few seconds and save again. You can also
+  read it when you attach or detach a database just after you asked for a stopped,
+  suspended or expired app to start. Once the app reads `Deploying`, the change
+  waits in the `Staged` box instead.
 - `Environment variables changed. Refresh and re-apply your changes.` Someone
   else, or another tab of your own, saved while you were editing, so what is on
   your screen is out of date. Nothing of yours was written. Reload the page,
@@ -222,9 +240,9 @@ nothing. Confirm with `Undo change`.
 
 - **On a running app, one click applies it.** The app switches to the restored values the
   same safe way as a save, and keeps serving while it does.
-- **On an app that is stopped, suspended or expired, an undo saves the values and starts
-  nothing.** The panel says
-  `Saved. Your app is not running, so they will be used when it next starts or is deployed.`
+- **On an app that is stopped, suspended or expired, and on a `Failed` app that has a
+  price and no paid period left, an undo saves the values and starts nothing.** The panel says
+  `Saved. Your app is not running, so this change applies when it next starts or is deployed.`
   Before its first deploy, it says `Saved. They will be used at your first deploy.`
 - **An undo is a change too.** It appears as a new entry, `Undone by you`, and it can be
   undone in turn.
@@ -261,11 +279,13 @@ An app that has a database attached gets that database's variables with its own.
 If the database is not running, PivoCloud does not start your app without them and
 does not store changes that would leave it half set up.
 
-- **Saving while the database is stopped or still starting is refused.** Nothing
-  is saved. The yellow message above the editor names the database and says what
-  to do. A stopped database needs you to open it in the console. A database that
-  is still starting needs about a minute. The exact words are under
+- **Saving while the database is stopped or still starting is refused, when the
+  change would apply right away.** Nothing is saved. The yellow message above the
+  editor names the database and says what to do. A stopped database needs you to
+  open it in the console. A database that is still starting needs about a minute.
+  The exact words are under
   [the database attached to the app is not running](/apps/troubleshooting#database_unavailable).
+  A change that waits for the app's next start or deploy is saved.
 - **A deploy, restart, start, plan change or rollback while the database is
   stopped fails before your running app is touched.** The app keeps running with
   the settings it has now. The deploy log and the failed deploy say which database
@@ -279,7 +299,7 @@ does not store changes that would leave it half set up.
 tab, the linked database has a `Detach Database` button. A confirmation opens with
 `Keep Link` and `Detach Database`. The database's variables leave the app at its
 next deploy, restart or settings change. Your other variables are not changed.
-The same tab offers `Apply now` if you do not want to wait.
+On a running app, the same tab offers `Apply now` if you do not want to wait.
 
 **Deleting a database detaches it from every app that uses it.** The
 `Delete Database` dialog lists those apps before you confirm, and `Keep Database`

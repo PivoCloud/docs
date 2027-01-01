@@ -50,14 +50,25 @@ busy, see [the server is busy right now](/apps/troubleshooting#no_room). If
 PivoCloud could not load your settings, see
 [we could not load your app's settings](/apps/troubleshooting#settings_unavailable).
 
-**What it does to your bill:** nothing, on an app that has already been charged
-for the current period. No new charge, no refund, and the paid period runs on
-exactly as before. You can redeploy as often as you like. A deploy started by a
-push to your repository is billed the same way as this button.
+**What it does to your bill:** nothing, inside a period you have already paid
+for. No new charge, no refund, and the paid period runs on exactly as before.
+You can redeploy as often as you like. A deploy started by a push to your
+repository is billed the same way as this button, and a push to a suspended or
+expired app is not built.
 
-A first deploy is the exception, and it is the only one. An app with a monthly
-price is charged when it first deploys, not when you create it. If your wallet
-cannot cover that first charge, the deploy is refused and no money moves.
+These presses take money on an app with a monthly price:
+
+- **The first deploy.** An app is charged when it first deploys, not when you
+  create it.
+- **`Redeploy` on a suspended or expired app.** It takes the monthly price and
+  gives the app 30 days starting that day. Before you press, the app page says
+  `Redeploy takes 1,200 DA from your wallet and starts this app for 30 days from today.`,
+  with your app's own price.
+- **`Redeploy` on a `Failed` app with no paid period left.** It pays a new month.
+  So does `Roll back to this` on such an app, see [Roll back an app](/apps/rollback).
+
+If your wallet cannot cover the price, the press is refused, no money moves and
+the app keeps its status.
 
 ### Stop
 

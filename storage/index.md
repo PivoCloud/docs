@@ -58,6 +58,8 @@ settings shown on this page.
 
 Once the bucket is ready, your app gets seven environment variables on its next deploy
 or push. The `Files` tab has an `Apply now` button if you do not want to wait.
+A stopped, suspended or expired app has no such button: it gets the variables
+when it next starts or is deployed.
 
 - `AWS_ACCESS_KEY_ID`
 - `AWS_SECRET_ACCESS_KEY`

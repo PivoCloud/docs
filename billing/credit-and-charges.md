@@ -112,7 +112,9 @@ Press `Top up` in the notice. It opens the same top-up dialog as the `Wallet`
 page, with the missing amount filled in. When the missing amount is less than
 100 DA, the dialog fills in 100 DA, the smallest top-up you can ask for. Once
 the top-up is approved and credited, press the button again. Nothing retries on
-its own.
+its own, with one exception: a suspended app comes back by itself once the
+top-up is credited. Its month is paid once, by the top-up or by your
+`Redeploy`, whichever comes first.
 
 ### When you are charged
 
@@ -120,17 +122,27 @@ Two rules, and they are not the same rule.
 
 **An app is charged when it first deploys**, not when you create it. Creating an
 app takes nothing from your balance. The first deploy opens a paid period and
-takes that app's monthly price. Every deploy after that takes nothing at all,
+takes that app's monthly price. Every deploy inside a paid period takes nothing,
 whatever started it: you can redeploy as often as you like inside a period you
 have already paid for. An app whose monthly price is zero is never charged.
+
+**`Redeploy` on a suspended or expired app takes a new month.** It takes the
+app's monthly price and opens a paid period of 30 days starting that day. The
+app page says the price before you press. If your wallet does not cover it, the
+press is refused, nothing is taken and the app stays as it was. For an expired
+app with `Auto-renewal` off, `Redeploy` pays 30 days and leaves the switch off,
+so the app expires again after them unless you turn it on.
 
 **A deploy from a push is charged exactly like the deploy button.** If your
 wallet does not cover the charge, the push is not deployed, nothing is taken,
 and the failed attempt shows in the app's deployment history so you can see it.
-Your previous version keeps running.
+Your previous version keeps running. A push to a suspended or expired app is not
+built and takes nothing.
 
 **A failed deploy is refunded only when it made the charge itself and no earlier
-version of your app is still running**, which in practice means a first deploy.
+version of your app is still running**, which in practice means a first deploy,
+or a deploy that was bringing back an app with no paid month left (suspended,
+expired or `Failed`).
 When an earlier version keeps running, you keep the month, because that version
 is still being served to you. A failed update never refunds a month you already
 paid for and were using. An app that failed after its paid month ended pays a
@@ -168,7 +180,7 @@ covers it. Turn it off and the app stops renewing: at the end of the period you
 have already paid for, it expires instead of opening another one. You can turn
 it back on at any time, including on an app that has already expired: switch it
 on, make sure the wallet can pay for the plan, then use `Redeploy` to bring the
-app back.
+app back. That press takes the monthly price for 30 days from that day.
 
 Two things this page deliberately does not repeat. What each button on a running
 app does to your bill, control by control, is on

@@ -102,8 +102,9 @@ exactly like the `Redeploy` button: free inside a month you already paid for.
 GitHub sometimes does not manage to tell PivoCloud about a push. PivoCloud also checks
 your deploy branch itself every few minutes, so that push is still built, a few
 minutes later, and it shows in your deployment history like any other push. A push
-to an app that is stopped, expired or suspended is not built: start the app, then
-push again or press `Redeploy`. After you change the repository or the branch, or
+to an app that is stopped, expired or suspended is not built. Start a stopped app,
+then push again or press `Redeploy`. For a suspended or expired app, see
+[when you are charged](/billing/credit-and-charges#when-you-are-charged). After you change the repository or the branch, or
 turn auto-deploy back on, only your next push is built, not the commits that were
 already there.
 What happens when you push while a deploy is still running is in
