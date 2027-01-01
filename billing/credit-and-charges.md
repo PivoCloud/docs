@@ -133,6 +133,11 @@ press is refused, nothing is taken and the app stays as it was. For an expired
 app with `Auto-renewal` off, `Redeploy` pays 30 days and leaves the switch off,
 so the app expires again after them unless you turn it on.
 
+**`Redeploy` on a stopped app gives back your paid days.** If the app had paid
+days left when you stopped it, they are counted again from the day you press,
+and nothing is taken. If it had none left, `Redeploy` takes the monthly price
+and opens 30 days starting that day. The time the app was off is never billed.
+
 **A deploy from a push is charged exactly like the deploy button.** If your
 wallet does not cover the charge, the push is not deployed, nothing is taken,
 and the failed attempt shows in the app's deployment history so you can see it.
@@ -142,7 +147,7 @@ built and takes nothing.
 **A failed deploy is refunded only when it made the charge itself and no earlier
 version of your app is still running**, which in practice means a first deploy,
 or a deploy that was bringing back an app with no paid month left (suspended,
-expired or `Failed`).
+expired, stopped with no paid days left, or `Failed`).
 When an earlier version keeps running, you keep the month, because that version
 is still being served to you. A failed update never refunds a month you already
 paid for and were using. An app that failed after its paid month ended pays a

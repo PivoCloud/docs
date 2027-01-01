@@ -56,6 +56,9 @@ You can redeploy as often as you like. A deploy started by a push to your
 repository is billed the same way as this button, and a push to a suspended or
 expired app is not built.
 
+`Redeploy` on a stopped app brings it back. Like `Start`, it gives back the paid
+days the app had when you stopped it, and takes nothing.
+
 These presses take money on an app with a monthly price:
 
 - **The first deploy.** An app is charged when it first deploys, not when you
@@ -66,6 +69,9 @@ These presses take money on an app with a monthly price:
   with your app's own price.
 - **`Redeploy` on a `Failed` app with no paid period left.** It pays a new month.
   So does `Roll back to this` on such an app, see [Roll back an app](/apps/rollback).
+- **`Redeploy` on a stopped app that had no paid days left when you stopped
+  it.** It takes the monthly price and gives the app 30 days starting that day.
+  The app page says the price before you press.
 
 If your wallet cannot cover the price, the press is refused, no money moves and
 the app keeps its status.
@@ -101,6 +107,9 @@ is what you have left when you start.
 
 An app that has never been charged has no paid period to move, so starting it
 changes nothing.
+
+If no paid time was left when you stopped the app, the next month is taken at
+the next daily renewal, or the app expires there if `Auto-renewal` is off.
 
 ### Restart
 
