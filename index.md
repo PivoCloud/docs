@@ -1,7 +1,7 @@
 ---
 title: How do I start using PivoCloud?
 description: "Sign up, verify your email, complete your profile and claim the starting credit when it is offered, then follow three steps to a running app: check your repository, connect GitHub, deploy it. Or start with a database: create it, copy the connection string, connect."
-last_verified: 2026-11-05
+last_verified: 2027-01-01
 ---
 
 ## Get started
@@ -12,8 +12,10 @@ deployed app.
 
 ### 1. Sign up and verify the email
 
-Register in the PivoCloud console with an email address and a password. The
-submit button is `Create account`.
+Register in the PivoCloud console with your first name, last name, email address
+and a password. The form also asks `How did you hear about us?`, with the line
+`Optional. It helps us know how people find PivoCloud. Only our team reads it.`
+You can skip the question. The submit button is `Create account`.
 
 The panel that follows says `Registration successful!` and asks you to check
 your email for a verification link. Click that link before you do anything
@@ -32,27 +34,43 @@ one, and you add credit by top-up instead
 
 Two steps, in this order.
 
-**Fill in your profile.** On the `Profile` page, fill `First name`, `Last name`
-and `Phone number`, then submit `Save profile`. All three are required before a
-claim is possible. While any of them is empty, the button on the dashboard
-banner reads `Complete Profile` and brings you to this page.
+**Add your phone number.** On the `Profile` page, fill `Phone number`, then
+submit `Save profile`. Your first and last name are already there from sign-up.
+If your account has no name yet, fill `First name` and `Last name` too. All
+three are required before a claim is possible. While only the phone number is
+missing, the dashboard banner's button reads `Add phone number`. While a name is
+missing, it reads `Complete Profile`. Both bring you to this page.
 
-`Phone number` has to be an Algerian mobile: ten digits beginning `05`, `06` or
-`07`, in the shape the field's own placeholder shows, `e.g. 0555 12 34 56`.
-International notation for the same number is accepted, so there is nothing to
-guess: a leading `+213` is understood, and spaces and hyphens between the digits
-are ignored. Anything else is refused with
-`Enter a valid Algerian mobile number (05, 06, or 07)`, and the profile stays
-incomplete until it is fixed.
+`Phone number` takes an Algerian mobile or a number from another country:
 
-**Claim the credit.** Once the profile is complete, the dashboard banner's
-button reads `Claim Now`. The `Wallet` page carries the same action on its
-`Free Credits` card, where the button reads `Claim` followed by the amount.
-Either one works, so click it once.
+- An Algerian mobile is ten digits beginning `05`, `06` or `07`, in the shape the
+  field's own placeholder shows, `e.g. 0555 12 34 56`. A leading `+213` is also
+  understood, and spaces and hyphens between the digits are ignored.
+- For a number from another country, start with `+` and the country code. The
+  line under the field says so:
+  `Outside Algeria, start with + and the country code.`
+
+Under it, the page says why we ask:
+`We use your number to contact you about your account and to check that one person does not receive the free credit several times.`
+
+A number that is refused is not saved, and the profile stays incomplete until it
+is fixed. The message under the field is one of these:
+
+- `Enter your phone number.`
+- `Enter an Algerian mobile number (05, 06 or 07), or start with + and the country code.`
+- `Enter an Algerian mobile number (05, 06 or 07).`
+- `Check the country code and the digits of this number.`
+
+**Claim the credit.** Once the profile is saved and complete, claim on the same
+page: the `Profile` page shows a `Claim Now` button. The dashboard banner has the
+same `Claim Now` button, and the `Wallet` page carries the same action on its
+`Free Credits` card, where the button reads `Claim` followed by the amount. Any
+one of them works, so click it once.
 
 Then expect a wait. The approval is not automatic: someone at PivoCloud reviews
 the claim by hand, so the credit does not appear the moment you click. While the
-claim is waiting, the dashboard shows this line in place of the banner:
+claim is waiting, the dashboard shows this line in place of the banner, and the
+`Profile` page shows it too:
 
 `Your free credit claim is being reviewed. We'll add it to your wallet once approved.`
 
